@@ -13,6 +13,8 @@ Alternative: **http-server**
 
 -   créer le répertoire de base (ex : `mkdir myproj`)
 -   créer un fichier package.json à la base du projet (ici myproj/) avec `npm init` (parmi les questions posées, "entry point" correspondra au point d'entrée du programme à "bundler", typiquement le "main" dans un dérivé de C)
+
+<img src="images/npm_init.png" width=500 />
 -   ajouter les outils utiles au développement 
     -   *webpack* comme dépendance de développement : `npm install webpack --save-dev`
     -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
@@ -32,6 +34,8 @@ Idem, le fichier `package.json` sera modifié.
 Toutes les dépendances installées par `npm install` sont téléchargées dans `myproj/node_modules`
 
 ## Structure du projet
+
+<img src="images/structure_dossier"/>
 
 -   un fichier html minimal qui appellera le bundle contenant notre code
 ```html
@@ -59,6 +63,8 @@ import * as itowns from '../node_modules/itowns/dist/itowns';
 ```
 semble donner de meilleurs résultats, mais du coup limite en partie l'intérêt du npm install..
 
+-  Eventuellement d'autres dossiers pour le css, les données, etc..
+
 ### Création du bundle javascript
 
 On peut construire le bundle en invoquant directement *webpack*, par exemple comme suit :
@@ -74,7 +80,7 @@ module.exports = {
     },
 };
 ```
-Il suffira maintenant de lancer webpack sans arguments pour construire dist/bundle.js :
+Il suffira maintenant de lancer webpack sans arguments pour construire `dist/bundle.js` :
 ```sh
 ./node/modules/.bin/webpack
 ```
