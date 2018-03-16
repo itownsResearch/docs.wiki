@@ -17,6 +17,7 @@ Alternative: **http-server**
     -   *webpack* comme dépendance de développement : `npm install webpack --save-dev`
     -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
     -   alternativement, on peut installer *http-server* de manière globale : `npm install http-server -g`
+
 L'option `--save-dev` indique que la dépendance ne sert qu'au développement et ne sera pas bundlé dans le fichier qu'on obtiendra en fin de "compilation"..
 
 Le fichier `package.json` aura été modifié en conséquence
