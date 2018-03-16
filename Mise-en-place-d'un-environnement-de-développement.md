@@ -1,0 +1,139 @@
+## Javascript
+
+Version utilisée : ES2015
+
+## Outils
+* **Nodejs**: plateforme javascript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
+* **npm**: gestionnaire de paquets javascript. À la fois dépôt de librairies javascript et gestionnaire de dépendances (sorte de Maven pour javascript)
+* **webpack**: Permet de créer un "bundle" javascript à partir d'un code organisé en modules : fichier unique qui contiendra tout le code des dépendances et chargé par le navigateur. Il y a donc une phase de build pour le créer
+* **webpack-dev-server**: serveur web de développement qui permet de recharger automatiquement le code dans le navigateur lorsqu'il est modifié<br>
+Alternative: **http-server**
+
+## Création d'un projet
+
+-   créer le répertoire de base (ex : `mkdir myproj`)
+-   créer un fichier package.json à la base du projet (ici myproj/) avec `npm init` (parmi les questions posées, "entry point" correspondra au point d'entrée du programme à "bundler", typiquement le "main" dans un dérivé de C)
+-   ajouter les outils utiles au développement 
+    -   *webpack* comme dépendance de développement : `npm install webpack --save-dev`
+    -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
+    -   alternativement, on peut installer *http-server* de manière globale : `npm install http-server -g`
+L'option `--save-dev` indique que la dépendance ne sert qu'au développement et ne sera pas bundlé dans le fichier qu'on obtiendra en fin de "compilation"..
+
+Le fichier `package.json` aura été modifié en conséquence
+
+-   On ajoute **itowns** comme dépendance : `npm install itowns --save`
+-   En l'état actuel (2.2.0), un certain nombre de dépendances doivent être installées par nous même
+    -   `npm install proj4 --save`
+    -   `npm install three@0.87.0 --save`
+    -   `npm install three.meshline --save`
+
+Idem, le fichier `package.json` sera modifié.
+Toutes les dépendances installées par `npm install` sont téléchargées dans `myproj/node_modules`
+
+## Structure
+
+-   un fichier html minimal qui appellera le bundle contenant notre code
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>minimal html file</title>
+</head>
+<body>
+    <div id="viewerDiv"></div>
+    <script src="dist/bundle.js"></script>
+</body>
+</html>
+```
+-   un fichier javascript (par exemple `src/main.js`) qui sera "bundle-ifié" par webpack (on obtiendra un fichier `bundle.js`) dans lequel on importe itowns (ou d'autres librairies) au début via
+
+```js
+import * as itowns from 'itowns';
+...
+```
+
+Remarque : ne fonctionne pas parfaitement.. Par contre
+```js
+import * as itowns from '../node_modules/itowns/dist/itowns';
+```
+semble donner de meilleurs résultats, mais du coup limite en partie l'intérêt du npm install..
+
+### Création du bundle javascript
+
+On peut construire le bundle en invoquant directement *webpack*, par exemple comme suit :
+```sh
+./node_modules/.bin/webpack src/main.js dist/bundle.js
+```
+Mais c'est vite fastidieux, et on peut l'automatiser en créant un fichier de configuration nommé `webpack.config.js` à la base du projet qui contiendra :
+```js
+module.exports = {
+    entry: './src/main.js',
+    output: {
+        filename: './dist/bundle.js'
+    },
+};
+```
+Il suffira maintenant de lancer webpack sans arguments pour construire dist/bundle.js :
+```sh
+./node/modules/.bin/webpack
+```
+C'est mieux mais encore fastidieux. On peut encore automatiser le processus en utilisant npm. On va modifier package.json, en ajoutant (ou en créant) dans une partie script :
+
+```js
+"scripts": {
+  "test": "echo \"Error: no test specified\" && exit 1",
+  "build": "webpack --progress",
+  "autobuild": "webpack --progress --watch"
+}
+```
+Maintenant on pourra construire le bundle via :
+```sh
+npm run build
+```
+Ou, en utilisant l'option --watch, permettre que le bundle se reconstruise automatiquement à chaque fois qu'on modifie et sauvegarde le code :
+```sh
+npm run autobuild
+```
+On pourra aussi utiliser à cet effet le serveur de développement webpack-dev-server qui lui va lancer un serveur web, et recharger le code en live dans le navigateur à chaque modification, en ajoutant dans package.json, toujours dans la partie scripts :
+```js
+  "server": "webpack-dev-server --open --hot --inline"
+```
+qu'on lancera de la même manière que précédemment, soit :
+npm run server
+
+NB : sous linux, si la recompilation ne se lance plus à la modif/sauvegarde, c'est peut être que la limite de watchers de inotify a été dépassée (8192 sous un ubuntu 16.04, d'après `cat /proc/sys/fs/inotify/max_user_watches`). On pourra l'augmenter par exemple en faisant :
+```sh
+sudo sysctl fs.inotify.max<sub>user</sub><sub>watches</sub>=524288
+puis
+sudo sysctl -p
+```
+ou l'ajouter de manière permanente dans `/etc/sysctl.conf`
+
+Le fichier `package.json` ressemble à ceci normalement à cette étape :
+
+```js
+{
+  "name": "myproj",
+  "version": "1.0.0",
+  "description": "",
+  "main": "./src/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --progress",
+    "autobuild": "webpack --progress --watch",
+    "server": "webpack-dev-server --open --hot --inline"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "webpack": "^3.10.0",
+    "webpack-dev-server": "^2.11.1"
+  },
+  "dependencies": {
+    "itowns": "^2.2.0",
+    "proj4": "^2.4.4",
+    "three": "^0.87.0",
+    "three.meshline": "^1.0.3"
+  }
+}
+```
