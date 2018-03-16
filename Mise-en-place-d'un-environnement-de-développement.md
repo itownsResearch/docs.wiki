@@ -17,7 +17,7 @@ Alternative: **http-server**
 <img src="images/npm_init.png" width=500 />
 
 -   ajouter les outils utiles au développement 
-    -   *webpack* comme dépendance de développement : `npm install webpack --save-dev`
+    -   *webpack* comme dépendance de développement : `npm install webpack --save-dev` puis `npm install webpack-cli--save-dev`
     -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
     -   alternativement, on peut installer *http-server* de manière globale : `npm install http-server -g`
 
@@ -58,19 +58,19 @@ import * as itowns from 'itowns';
 ...
 ```
 
-Remarque : ne fonctionne pas parfaitement.. Par contre
+Remarque : ~~ne fonctionne pas parfaitement.. Par contre~~
 ```js
 import * as itowns from '../node_modules/itowns/dist/itowns';
 ```
-semble donner de meilleurs résultats, mais du coup limite en partie l'intérêt du npm install..
-
+~~semble donner de meilleurs résultats, mais du coup limite en partie l'intérêt du npm install..~~
+résolu ?
 -  Eventuellement d'autres dossiers pour le css, les données, etc..
 
 ### Création du bundle javascript
 
 On peut construire le bundle en invoquant directement *webpack*, par exemple comme suit :
 ```sh
-./node_modules/.bin/webpack src/main.js dist/bundle.js
+./node_modules/.bin/webpack src/main.js --output dist/bundle.js
 ```
 Mais c'est vite fastidieux, et on peut l'automatiser en créant un fichier de configuration nommé `webpack.config.js` à la base du projet qui contiendra :
 ```js
@@ -134,14 +134,14 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "webpack": "^3.10.0",
-    "webpack-dev-server": "^2.11.1"
+    "webpack": "^4.1.1",
+    "webpack-cli": "^2.0.12",
+    "webpack-dev-server": "^3.1.1"
   },
   "dependencies": {
-    "itowns": "^2.2.0",
+    "itowns": "^2.3.0",
     "proj4": "^2.4.4",
-    "three": "^0.87.0",
+    "three": "^0.89.0",
     "three.meshline": "^1.0.3"
-  }
-}
+  }}
 ```
