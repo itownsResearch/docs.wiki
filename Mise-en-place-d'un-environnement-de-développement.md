@@ -19,7 +19,7 @@ Alternative: **http-server**
 <img src="images/npm_init.png" width=500 />
 
 -   ajouter les outils utiles au développement 
-    -   *webpack* comme dépendance de développement : `npm install webpack --save-dev` puis `npm install webpack-cli--save-dev`
+    -   *webpack* comme dépendance de développement : `npm install webpack --save-dev` puis `npm install webpack-cli --save-dev`
     -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
     -   alternativement, on peut installer *http-server* de manière globale : `npm install http-server -g`
 
