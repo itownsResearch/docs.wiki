@@ -85,7 +85,7 @@ module.exports = {
 ```
 Il suffira maintenant de lancer webpack sans arguments pour construire `dist/bundle.js` :
 ```sh
-./node/modules/.bin/webpack
+./node_modules/.bin/webpack
 ```
 C'est mieux mais encore fastidieux. On peut encore automatiser le processus en utilisant npm. On va modifier package.json, en ajoutant (ou en créant) dans une partie script :
 
