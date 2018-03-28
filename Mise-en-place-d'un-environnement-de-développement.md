@@ -2,7 +2,7 @@ Un code illustrant ce tutoriel est disponible [ici](https://github.com/itownsRes
 
 ## Javascript
 
-Version utilisée : ES2015
+Version utilisée : ECMAScript 2015
 
 ## Outils
 * **Nodejs**: plateforme javascript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
