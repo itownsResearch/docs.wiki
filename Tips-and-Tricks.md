@@ -1,10 +1,10 @@
-##  Utiliser une version plus à jour ou spécifique de itowns que celle présente dans les dépôts npm
+##  Utiliser une version plus à jour (ou spécifique) de itowns que celle présente dans les dépôts npm
 
 Au lieu de faire l'habituel
 ```sh
 npm install itowns --save
 ```
-qui va télécharge la version la plus récente déployée du package, on va d'abord cloner le dépôt itowns et éventuellement se placer sur la branche qui nous intéresse, puis à la base du répertoire, on va lancer
+pour télécharger la version la plus récente déployée du package, on va d'abord cloner le dépôt itowns (et éventuellement se placer sur la branche qui nous intéresse), puis à la base du répertoire, on va lancer
 
 ```sh
 npm pack
