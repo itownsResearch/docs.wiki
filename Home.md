@@ -1,3 +1,7 @@
 Welcome to the docs-misc wiki!
 
-Work in Progress
+### Getting Started
+You can start with this [setup tutorial](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement) and then proceed to this basic itowns [tutorial](stereopolis.ign.fr/formationwebgl/itowns_tutorial/itowns_tutorial.html)
+
+### Tutorials
+Todo
