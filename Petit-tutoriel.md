@@ -142,3 +142,22 @@ Les attributs 'update' et 'convert' font référence à des fonctions de callbac
 Seule 'update' est obligatoire, et on lui passera généralement une fonction pré existante, `itowns.FeatureProcessing.update`.
 
 Pour l'attribut 'convert', on pourra lui passer la fonction `itowns.Feature2Mesh.convert` avec un certain nombre d'options, pour l'extrusion, la couleur et l'altitude (Ces options sont elles-mêmes des fonctions, pouvant par exemple utiliser une propriété de la feature, comme ici pour la fonction d'extrusion, qui cherche une propriété 'hauteur').
+
+Dans notre `main.js`, on importe l'objet `bati` et on l'ajoute comme précédemment : 
+```js
+import * as itowns from 'itowns';
+import DARK from './layers/DARK';
+import bati from './layers/bati';
+
+let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
+let viewerDiv = document.getElementById('viewerDiv');
+
+let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+globeView.addLayer(DARK);
+globeView.addLayer(bati);
+```
+
+En "recompilant", puis en zoomant suffisamment, on a : 
+
+<img src="images/tuto/bati_wfs.png" width=500 />
