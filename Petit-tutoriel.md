@@ -31,6 +31,7 @@ body { margin: 0; overflow:hidden; height:100%}
 On va utiliser la version courante d'itowns en clonant la branche [master](https://github.com/iTowns/itowns.git) et en créant le module npm nous-même  (procédure décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks)).
 
 Notre projet, à ce stade ressemble à ceci : 
+
 <img src="images/tuto/tuto_initial.png"/>
 
 ## Création du globe
@@ -50,6 +51,7 @@ let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
 ```
 
 En compilant le bundle, et en visionnant le résultat en local, on aura dans notre navigateur un globe, assez vide : 
+
 <img src="images/tuto/globe_vide.png" width=500 />
 
 ## Ajout d'un fond de carte sur le globe
@@ -81,7 +83,7 @@ import variable from '/chemin/vers/fichier.json'
 import variable from '/chemin/vers/fichier' 
 ```
 
-Notre fichier src/main.js ressemble alors à : 
+Notre fichier `src/main.js` ressemble alors à : 
 ```js
 import * as itowns from 'itowns';
 import DARK from './layers/DARK'
@@ -93,4 +95,5 @@ let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
 globeView.addLayer(DARK) ;
 ```
 Et on a en "recompilant" : 
+
 <img src="images/tuto/globe_black.png" width=500 />
