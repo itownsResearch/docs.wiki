@@ -4,7 +4,7 @@ Au lieu de faire l'habituel
 ```sh
 npm install itowns --save
 ```
-pour télécharger la version la plus récente déployée du package, on va d'abord cloner le dépôt itowns (et éventuellement se placer sur la branche qui nous intéresse), puis à la base du répertoire, on va lancer
+pour télécharger la version la plus récente déployée du package, on va plutôt d'abord cloner le dépôt itowns (et éventuellement se placer sur la branche qui nous intéresse), puis à la base du répertoire, on va lancer
 
 ```sh
 npm pack
