@@ -147,3 +147,5 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
     "three.meshline": "^1.0.3"
   }}
 ```
+TODO tomorrow
+adding rasterised json, GUI, vector layer..
