@@ -75,7 +75,10 @@ On va créer dans `src` un sous-répertoire `layers`, qui contiendra un tel fich
         "tileMatrixSet": "PM"
     }
 }
+
 ```
+Il décrit ici des tuiles images au format "xyz" (voir doc [OSM](https://wiki.openstreetmap.org/wiki/Slippy_map_tilenames)).
+
 On peut importer directement un fichier json dans une variable avec webpack, en utilisant une syntaxe du type
 ```js
 import variable from '/chemin/vers/fichier.json' 
@@ -97,3 +100,45 @@ globeView.addLayer(DARK) ;
 Et on a en "recompilant" : 
 
 <img src="images/tuto/globe_black.png" width=500 />
+
+## Ajout d'un flux WFS
+On va maintenant ajouter des bâtiments de la BDTopo, toujours en utilisant la méthode `addLayer`.
+
+Pour se faire, toujours dans `src/layers/` on va créer un fichier `bati.js`, dans lequel on va décrire la couche WFS (de manière similaire à ce qu'on peut voir dans les exemples d'**itowns**, comme [ici](https://github.com/iTowns/itowns/blob/master/examples/globe_wfs_extruded.js)) : 
+```js
+import * as itowns from 'itowns';
+import * as THREE from 'three';
+
+function extrudeBuildings(properties) {
+    return properties.hauteur;
+}
+
+let bati ={
+    type: 'geometry',
+    update: itowns.FeatureProcessing.update,
+    convert: itowns.Feature2Mesh.convert({
+        color: () => new THREE.Color(0xcab0ff),
+        extrude: extrudeBuildings,
+        altitude: () => 0, }),
+    //onMeshCreated: ,
+    //filter: acceptFeature,
+    url: 'http://wxs.ign.fr/72hpsel8j8nhb5qgdh07gcyp/geoportail/wfs?',
+    networkOptions: { crossOrigin: 'anonymous' },
+    protocol: 'wfs',
+    version: '2.0.0',
+    id: 'WFS Buildings',
+    typeName: 'BDTOPO_BDD_WLD_WGS84G:bati_remarquable,BDTOPO_BDD_WLD_WGS84G:bati_indifferencie,BDTOPO_BDD_WLD_WGS84G:bati_industriel',
+    level: 15,
+    projection: 'EPSG:4326',
+    ipr: 'IGN',
+    format: 'application/json',
+}
+
+export default bati;
+```
+La couche est de type 'geometry', et on peut lui passer un certain nombre de paramètres, outre ceux du flux wfs, notamment, le 'level' à partir duquel on affiche la couche
+Les attributs 'update' et 'convert' font référence à des fonctions de callbacks qui seront utilisés pour le rendu et la mise à jour de l'affichage des features récupérées du flux.
+
+Seule 'update' est obligatoire, et on lui passera généralement une fonction pré existante, `itowns.FeatureProcessing.update`.
+
+Pour l'attribut 'convert', on pourra lui passer la fonction `itowns.Feature2Mesh.convert` avec un certain nombre d'options, pour l'extrusion, la couleur et l'altitude (Ces options sont elles-mêmes des fonctions, pouvant par exemple utiliser une propriété de la feature, comme ici pour la fonction d'extrusion, qui cherche une propriété 'hauteur').
