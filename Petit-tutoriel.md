@@ -501,4 +501,198 @@ let layersLoaded = async function loadLayers() {
 ```
 
 On obtient :
+
 <img src="images/tuto/bati_simul.png" width=800 />
+
+## Picking
+
+Nous allons maintenant voir comment récupérer les informations des features qu'on a chargées, à la fois pour la couche rasterisée et la couche vectorielle.
+
+Pour se faire, on affichera les informations récupérées comme des éléments d'une liste non ordonnée, identifiée par `#info` à l'intérieur d'une div `#batchInformationDiv`. On va les ajouter dans la balise body de `index.html` :
+
+```html
+    <div id="batchInformationDiv">
+        <p>
+            <b>Infos</b>
+        </p>
+        <ul id="info">
+        </ul>
+    </div>
+```
+
+qu'on pourra styliser en complétant `css/style.css` par exemple avec :
+```css
+#batchInformationDiv {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    color: white;
+    font: 11px 'Lucida Grande',sans-serif;
+    line-height: normal;
+    text-shadow: 0 -1px 0 #111;
+    padding: 0 1rem;
+    background: #1a1a1a;
+    border: 1px solid #2c2c2c;
+    opacity: 0.8;
+}
+#batchInformationDiv > p {
+    margin: 0.5rem 0;
+}
+
+#batchInformationDiv > ul {
+    padding: 0 1rem;
+}
+```
+
+On va écrire une fonction `pickingRaster` qu'on ajoutera sur l'évènement 'mousemove', afin de récupérer l'objet intersectant les coordonnées de la souris sur la couche qui nous intéresse.
+```js
+window.addEventListener('mousemove', pickingRaster, false);
+```
+
+On utilisera une méthode de `GlobeControls` pour déterminer les coordonnées géographiques de la souris (`globeView.controls.pickGeoPosition`), et une fonction utilitaire disponible dans **itowns** pour récupérer les features intersectant la couche rasterisée (`itowns.FeaturesUtils.filterFeaturesUnderCoordinate`).
+```js
+function pickingRaster(event) {
+    let layer = globeView.getLayers(l => l.id == parcelles_raster.id)[0];
+    if (layer.visible == false)
+        return;
+    let geocoord = globeView.controls.pickGeoPosition(globeView.eventToViewCoords(event));
+    if (geocoord === undefined)
+        return;
+    let result = itowns.FeaturesUtils.filterFeaturesUnderCoordinate(geocoord, layer.feature, 5);
+    htmlInfo.innerHTML = 'Parcelle';
+    htmlInfo.innerHTML += '<hr>';
+    if (result[0] !== undefined) {
+        const props = result[0].feature.properties
+        for (const k in props) {
+            if (k === 'bbox' || k === 'geometry_name')
+                continue;
+            htmlInfo.innerHTML += '<li>' + k + ': ' + props[k] + '</li>';
+        }
+    }
+}
+```
+
+`htmlInfo` étant la liste dans laquelle nous allons écrire les propriétés des features récupérées.
+```js
+let htmlInfo = document.getElementById('info');
+```
+
+On va créer une fonction de picking très similaire pour les features de la couche géométrique. Elle est plus simple, puisque la méthode `globeView.pickObjectsAt` permet de récupérer les objets intersectés en passant directement l'événement de la souris et l'id de la couche.
+
+```js
+function pickingGeomLayer(event) {
+    const layer_is_visible = globeView.getLayers(l => l.id == 'simulsFeats')[0].visible;
+    if (!layer_is_visible)
+        return;
+    let results = globeView.pickObjectsAt(event, 'simulsFeats');
+    if (results.length < 1)
+        return;
+    htmlInfo.innerHTML = 'Batiment';
+    htmlInfo.innerHTML += '<hr>';
+    let props = results[0].object.properties;
+    for (const k in props) {
+        if (k === 'bbox' || k === 'geometry_name' || k === 'id' || k === 'id_parc' || k === 'imu_dir')
+            continue;
+        htmlInfo.innerHTML += '<li><b>' + k + ':</b> [' + props[k] + ']</li>';
+    }
+};
+```
+On ajoute comme précédemment cette fonction comme listener sur l'événement 'mousemove' et `main.js` au final ressemble à :
+```js
+import * as itowns from 'itowns';
+import DARK from './layers/DARK';
+import bati from './layers/bati';
+import parcelles_raster from './layers/parcelles_raster';
+import GuiTools from './GUI/GuiTools';
+import { createGeomLayer } from './utils/Json2GeomLayer';
+
+let positionOnGlobe = { longitude: 2.46315, latitude: 48.819609, altitude: 5500 };
+let viewerDiv = document.getElementById('viewerDiv');
+let htmlInfo = document.getElementById('info');
+
+let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+const menuGlobe = new GuiTools('menuDiv', globeView);
+
+function pickingRaster(event) {
+    let layer = globeView.getLayers(l => l.id == parcelles_raster.id)[0];
+    if (layer.visible == false)
+        return;
+    let geocoord = globeView.controls.pickGeoPosition(globeView.eventToViewCoords(event));
+    if (geocoord === undefined)
+        return;
+    let result = itowns.FeaturesUtils.filterFeaturesUnderCoordinate(geocoord, layer.feature, 5);
+    htmlInfo.innerHTML = 'Parcelle';
+    htmlInfo.innerHTML += '<hr>';
+    if (result[0] !== undefined) {
+        const props = result[0].feature.properties
+        for (const k in props) {
+            if (k === 'bbox' || k === 'geometry_name')
+                continue;
+            htmlInfo.innerHTML += '<li>' + k + ': ' + props[k] + '</li>';
+        }
+    }
+}
+
+function pickingGeomLayer(event) {
+    const layer_is_visible = globeView.getLayers(l => l.id == 'simulsFeats')[0].visible;
+    if (!layer_is_visible)
+        return;
+    let results = globeView.pickObjectsAt(event, 'simulsFeats');
+    if (results.length < 1)
+        return;
+    htmlInfo.innerHTML = 'Batiment';
+    htmlInfo.innerHTML += '<hr>';
+    let props = results[0].object.properties;
+    for (const k in props) {
+        if (k === 'bbox' || k === 'geometry_name' || k === 'id' || k === 'id_parc' || k === 'imu_dir')
+            continue;
+        htmlInfo.innerHTML += '<li><b>' + k + ':</b> [' + props[k] + ']</li>';
+    }
+};
+
+let layersLoaded = async function loadLayers() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    console.log('loading parcelles');
+    const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--parcelles done');
+    console.log('loading bati simulé');
+    let geomLayer = await createGeomLayer('../data/simuls_sample.json', 'simulsFeats', globeView);
+    let simuls = await globeView.addLayer(geomLayer).then(() => true).catch((r) => { console.error(r); return false });;
+    console.log('bati simulé done');
+    return dark && batitopo && parcelles && simuls;
+}();
+
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+        console.log('adding layers to menu!');
+        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
+        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        console.log('menu completed');
+        window.addEventListener('mousemove', pickingRaster, false);
+        window.addEventListener('mousemove', pickingGeomLayer, false);
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
+```
+
+Ce qui permet de récupérer les informations de la couche raster..
+
+<img src="images/tuto/raster_picking.png" width=800 />
+
+... et de la couche géométrique
+
+<img src="images/tuto/geom_picking.png" width=800 />
+
+That's all folks !
+
+
