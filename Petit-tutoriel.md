@@ -136,7 +136,8 @@ let bati ={
 
 export default bati;
 ```
-La couche est de type 'geometry', et on peut lui passer un certain nombre de paramètres, outre ceux du flux wfs, notamment, le 'level' à partir duquel on affiche la couche
+La couche est de type 'geometry', et on peut lui passer un certain nombre de paramètres, outre ceux du flux wfs, notamment, le 'level' à partir duquel on affiche la couche.
+
 Les attributs 'update' et 'convert' font référence à des fonctions de callbacks qui seront utilisés pour le rendu et la mise à jour de l'affichage des features récupérées du flux.
 
 Seule 'update' est obligatoire, et on lui passera généralement une fonction pré existante, `itowns.FeatureProcessing.update`.
@@ -161,3 +162,51 @@ globeView.addLayer(bati);
 En "recompilant", puis en zoomant suffisamment, on a : 
 
 <img src="images/tuto/bati_wfs.png" width=500 />
+
+### Code asynchrone
+Ajouter un layer se fait de manière asynchrone : `globeView.addLayer` renvoie en fait une [`Promise`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Utiliser_les_promesses), et il n'y a pas de garantie sur l'ordre d'exécution des instructions.
+
+On va organiser le code pour indiquer le fait que  globe soit initialisé et les données chargées.
+Pour se faire, on attache un listener sur l'événement `GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED`, et on gère les promesses avec des [async](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Instructions/async_function)/[await](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Op%C3%A9rateurs/await) (ES2017, supportés par les navigateurs récents). 
+
+On peut aussi utiliser l'objet `Promise`, comme dans les exemples d'**itowns**, voir [ici](https://raw.githubusercontent.com/iTowns/itowns/master/examples/globe_wfs_extruded.html) ou ailleurs...).
+
+Notre `main.js` devient alors : 
+```js
+import * as itowns from 'itowns';
+import DARK from './layers/DARK';
+import bati from './layers/bati';
+
+let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 2500 };
+let viewerDiv = document.getElementById('viewerDiv');
+
+let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+let layersLoaded = async function loadLayers() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    return dark && batitopo;
+}();
+
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');   
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
+```
+et on doit voir dans la console quelque chose comme : 
+```
+main.js:17 loading dark
+main.js:19 --dark done
+main.js:20 loading bati
+main.js:22 --bati done
+main.js:27 globe initialized
+main.js:29 layers loaded!
+```
