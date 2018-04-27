@@ -223,8 +223,8 @@ On va ajouter dans `src/layers`, un fichier `parcelles_raster.json` qui va perme
     "type": "color",
     "url": "./data/parcelles_sample.json",
     "protocol": "rasterizer",
-    "id": "nra_rasterized",
-    "name": "nras",
+    "id": "parcelles",
+    "name": "parcelles",
     "transparent": true,
     "zoom" : {
         "min": 8,
@@ -265,3 +265,164 @@ let layersLoaded = async function loadLayers() {
 }();
 /* ... */
 ```
+## Petite interface pour gérer l'affichage des layers
+
+On se basera sur le code disponible dans les exemples de **itowns**, en le modifiant, légèrement.
+
+Créer un sous-répertoire `GUI` dans `src`, puis y copier le fichier  `GuiTools.js` disponible [ici](https://raw.githubusercontent.com/iTowns/itowns/master/examples/js/GUI/GuiTools.js).
+
+Le code repose sur l'utilisation de la librairie `dat.gui`, et présume du fait que l'objet `dat.gui` soit disponible globalement (ainsi que itowns d'ailleurs).
+
+On va fonctionner différemment, en ajoutant la dépendance à la librairie avec npm :
+```sh
+imran@imran-RK4770DX3-4-750G:~/code/js/tuto$ npm install --save dat.gui
+```
+
+Puis,en l'important explicitement au début du fichier `GuiTools.js`. On aura également besoin d'importer itowns.
+
+On exportera `GuiTools` à la fin pour pouvoir l'utiliser dans notre code principal :
+```js
+/* GuiTools.js */
+/* ...*/
+import dat from 'dat.gui';
+import * as itowns from 'itowns';
+
+/* ...*/
+export default GuiTools;
+```
+
+Ce constructeur qu'on vient d'exporter attend au minimum l'identifiant de l'élément qui va contenir l'interface, et présume que la vue (le globeView ici) est représentée par une variable globale `viewerDiv`. On laissera les choses en l'état ici...
+
+On va juste compléter notre fichier `css/style.css` afin de faire apparaître l'élément de menu, qu'on identifiera par `menuDiv`:
+```css
+#menuDiv {
+    position: absolute;
+    top: 0;
+    margin-left: 0;
+}
+
+@media (max-width: 600px) {
+    #menuDiv {
+        display: none;
+    }
+}
+```
+
+Enfin, dans le `main.js`, on va importer `GuiTools`, l'utiliser pour créer un élément de menu appelé `menuDiv`, et ajouter des entrées correspondant aux layers ajoutés, une fois ces derniers chargés, avec la méthode `addImageryLayersGUI` :
+```js
+import * as itowns from 'itowns';
+import DARK from './layers/DARK';
+import bati from './layers/bati';
+import parcelles_raster from './layers/parcelles_raster';
+import GuiTools from './GUI/GuiTools'
+
+let positionOnGlobe = { longitude: 2.46315, latitude: 48.819609, altitude: 5500 };
+let viewerDiv = document.getElementById('viewerDiv');
+
+let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+const menuGlobe = new GuiTools('menuDiv', globeView);
+
+let layersLoaded = async function loadLayers() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    console.log('loading parcelles');
+    const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--parcelles done');
+    return dark && batitopo && parcelles;
+}();
+
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+        menuGlobe.addImageryLayersGUI(globeView.getLayers( l => l.type === 'color'));
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
+```
+La fonction `addImageryLayersGUI` attend un tableau de layers, qu'on obtient en utilisant la fonction `GlobeView.getLayers`, avec comme paramètre une fonction anonyme qui filtre les layers de type image.
+
+Il n'y a pas dans `GuiTools.js` de fonctions équivalentes pour ajouter les couches vectorielles au menu, mais nous allons la créer en nous inspirant du code déjà présent. On ajoutera au code, les fonctions suivantes :
+
+```js
+/* ./GUI/GuiTools.js */
+
+/* ... */
+GuiTools.prototype.addGeometryLayerGUI = function addGeometryLayerGUI(layer) {
+    var folder = this.geometryGui.addFolder(layer.id);
+    folder.add({ visible: true }, 'visible').onChange((function updateVisibility(value) {
+        layer.visible = value;
+        this.view.notifyChange(true);
+    }).bind(this));
+    folder.add({ opacity: 1.0 }, 'opacity').min(0.0).max(1.0).onChange((function updateOpacity(value) {
+        layer.opacity = value;
+        this.view.notifyChange(true);
+    }).bind(this));
+    folder.add({ wireframe: false }, 'wireframe').onChange((function updateWireframe(value) {
+        layer.wireframe = value;
+        console.log('value ', value, '  ---> ', layer);
+        this.view.notifyChange(true);
+    }).bind(this));
+};
+
+GuiTools.prototype.addGeometryLayersGUI = function addGeometryLayersGUI(layers) {
+    var i;
+    for (i = 0; i < layers.length; i++) {
+        this.addGeometryLayerGUI(layers[i]);
+    }
+};
+
+/* ... */
+```
+
+En n'oubliant pas de compléter le constructeur avec un élément geometryGui
+```js
+function GuiTools(domId, view, w) {
+    var width = w || 245;
+    this.gui = new dat.GUI({ autoPlace: false, width: width });
+    this.gui.domElement.id = domId;
+    viewerDiv.appendChild(this.gui.domElement);
+    this.colorGui = this.gui.addFolder('Color Layers');
+    /******** ajout ici ********/
+    this.geometryGui = this.gui.addFolder('Geometry Layers');
+    /**************************/
+    this.elevationGui = this.gui.addFolder('Elevation Layers');
+
+    if (view) {
+        this.view = view;
+        view.addEventListener('layers-order-changed', (function refreshColorGui() {
+            var i;
+            var colorLayers = view.getLayers(function filter(l) { return l.type === 'color'; });
+            for (i = 0; i < colorLayers.length; i++) {
+                this.removeLayersGUI(colorLayers[i].id);
+            }
+
+            this.addImageryLayersGUI(colorLayers);
+        }).bind(this));
+    }
+}
+```
+Puis dans le `main.js`, on complètera :
+```js
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+        console.log('adding layers to menu!');
+        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
+        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        console.log('menu completed');
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
+```
+
+Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l'opacité de nos couches :
+<img src="images/tuto/menu.png" width=500 />
