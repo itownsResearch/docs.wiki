@@ -201,7 +201,7 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     }
 });
 ```
-et on doit voir dans la console quelque chose comme : 
+et on doit voir dans la console du navigateur quelque chose comme : 
 ```
 main.js:17 loading dark
 main.js:19 --dark done
@@ -210,3 +210,7 @@ main.js:22 --bati done
 main.js:27 globe initialized
 main.js:29 layers loaded!
 ```
+
+## Ajout d'une couche rasterisée à partir d'un fichier geojson
+
+Créer un répertoire `data` à la base du projet, et copier ce fichier json
