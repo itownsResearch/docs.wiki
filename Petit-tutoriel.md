@@ -366,7 +366,6 @@ GuiTools.prototype.addGeometryLayerGUI = function addGeometryLayerGUI(layer) {
     }).bind(this));
     folder.add({ wireframe: false }, 'wireframe').onChange((function updateWireframe(value) {
         layer.wireframe = value;
-        console.log('value ', value, '  ---> ', layer);
         this.view.notifyChange(true);
     }).bind(this));
 };
@@ -425,4 +424,81 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
 ```
 
 Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l'opacité de nos couches :
-<img src="images/tuto/menu.png" width=500 />
+
+<img src="images/tuto/menu.png" width=800 />
+
+## Ajout d'une couche vectorielle à partir d'un fichier GeoJson
+
+Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche géométrique directement à partir du fichier GeoJson. On va donc créer une petite fonction utilitaire pour le faire.
+
+On commencera par ajouter ce fichier geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
+
+Ensuite, dans ans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
+
+On va écrire une fonction prenant en paramètres le chemin du GeoJson, l'id de la couche qu'on souhaite créer, et le globeView, et qui va renvoyer un layer géométrique contenant les features du GeoJson.
+```js
+import * as itowns from 'itowns';
+import * as THREE from 'three';
+
+let colorize = () => new THREE.Color(0x00ff55);
+let extrudeBuildings = (p) => p.hauteur;
+
+async function createGeomLayer(json, id, globeView){
+    const features = await itowns.Fetcher.json(json).
+    then(json => itowns.GeoJsonParser.parse(json, {  crsOut: globeView.referenceCrs }));
+    
+    let options = {
+        extrude: extrudeBuildings,
+        color: colorize,
+    }
+    let obj = itowns.Feature2Mesh.convert(options)(features);   
+    let layer = new itowns.GeometryLayer(id, obj);
+    layer.type = 'geometry';
+    layer.update = itowns.FeatureProcessing.update; 
+    layer.tileInsideLimit = () => false;
+
+    layer.threejsLayer = globeView.mainLoop.gfxEngine.getUniqueThreejsLayer();
+    obj.layers.set(layer.threejsLayer);
+    obj.layer = layer.id;
+    for (const c of obj.children) {
+        c.layer = layer.id;
+        c.layers.set(layer.threejsLayer)
+    };
+    
+    return layer;
+}
+
+export { createGeomLayer };
+```
+
+C'est un vilain hack, bricolé : on crée explicitement la couche, et on lui ajoute un objet (`obj`) de type "Group" de Three.js, en complétant quelques propriétés pour que ça marche...
+
+Dans l'idéal on ajouterai une couche wfs normalement, mais c'est pour les besoins de l'exercice.
+
+Puis dans le `main.js`, après avoir importé notre fonction utilitaire
+```js
+import { createGeomLayer } from './utils/Json2GeomLayer';
+```
+
+On complète notre fonction `loadLayers` :
+```js
+let layersLoaded = async function loadLayers() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    console.log('loading parcelles');
+    const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--parcelles done');
+    console.log('loading bati simulé');
+    let geomLayer = await createGeomLayer('../data/simuls_sample.json', 'simulsFeats', globeView);
+    let simuls = await globeView.addLayer(geomLayer).then(() => true).catch((r) => { console.error(r); return false });;
+    console.log('bati simulé done');
+    return dark && batitopo && parcelles && simuls;
+}();
+```
+
+On obtient :
+<img src="images/tuto/bati_simul.png" width=800 />
