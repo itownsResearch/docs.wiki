@@ -2,6 +2,7 @@ On supposera que l'environnement de travail a été configuré (voir [ici](https
 
 Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns** et un peu de JavaScript. Il ne fait aucunement figure d'autorité.
 
+Le code l'illustrant est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
 ## Structure de base
 Outre les habituels fichiers `package.json` et `webpack.config.js`, caractéristiques d'un développement node/npm/webpack , le projet est structuré de manière classique : 
 * Un fichier `index.html` à la racine
