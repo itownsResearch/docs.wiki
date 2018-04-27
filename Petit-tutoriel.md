@@ -213,7 +213,7 @@ main.js:29 layers loaded!
 
 ## Ajout d'une couche rasterisée à partir d'un fichier GeoJson
 
-Créer un répertoire `data` à la base du projet, et y copier ce fichier json.
+Créer un répertoire `data` à la base du projet, et y copier ce [fichier json](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/parcelles_sample.json).
 
 C'est un ensemble de multipolygones, représentant quelques parcelles.
 
@@ -431,7 +431,7 @@ Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l
 
 Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche géométrique directement à partir du fichier GeoJson. On va donc créer une petite fonction utilitaire pour le faire.
 
-On commencera par ajouter ce fichier geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
+On commencera par ajouter ce [fichier](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/simuls_sample.json) geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
 
 Ensuite, dans ans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
 
