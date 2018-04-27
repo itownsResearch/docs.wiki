@@ -211,6 +211,57 @@ main.js:27 globe initialized
 main.js:29 layers loaded!
 ```
 
-## Ajout d'une couche rasterisée à partir d'un fichier geojson
+## Ajout d'une couche rasterisée à partir d'un fichier GeoJson
 
-Créer un répertoire `data` à la base du projet, et copier ce fichier json
+Créer un répertoire `data` à la base du projet, et y copier ce fichier json.
+
+C'est un ensemble de multipolygones, représentant quelques parcelles.
+
+On va ajouter dans `src/layers`, un fichier `parcelles_raster.json` qui va permettre de le charger avec `globeView.addLayer` :
+```js
+{
+    "type": "color",
+    "url": "./data/parcelles_sample.json",
+    "protocol": "rasterizer",
+    "id": "nra_rasterized",
+    "name": "nras",
+    "transparent": true,
+    "zoom" : {
+        "min": 8,
+        "max": 14
+    },
+    "style": {
+        "fill": "red",
+        "fillOpacity": 0.8,
+        "stroke": "cyan",
+        "stroke-width": 50
+    }
+}
+```
+Le format est assez explicite, et ce qui permet de rasteriser la couche est l'attribut `protocol` mis à la valeur "rasterizer".
+
+On peut styliser à minima avec un attribut "style" correspondant à un sous-ensemble d'attributs de ce que l'on peut faire avec `<canvas>`.
+
+On l'importe, et on le passe à `addLayer` de manière tout à fait similaire à tout ce qui précède, dans le `main.js`, en changeant les coordonnées de départ pour centrer la vue sur les parcelles (du côté de Joinville-le-Pont) :
+```js
+/* ... */
+import parcelles_raster from './layers/parcelles_raster';
+/* ... */
+
+let positionOnGlobe = { longitude: 2.46315, latitude: 48.819609, altitude: 5500 };
+/*...... */
+
+let layersLoaded = async function loadLayers() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    console.log('loading parcelles');
+    const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--parcelles done');
+    return dark && batitopo && parcelles;
+}();
+/* ... */
+```
