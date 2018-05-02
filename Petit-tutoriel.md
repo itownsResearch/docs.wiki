@@ -276,7 +276,7 @@ Le code repose sur l'utilisation de la librairie `dat.gui`, et présume du fait 
 
 On va fonctionner différemment, en ajoutant la dépendance à la librairie avec npm :
 ```sh
-imran@imran-RK4770DX3-4-750G:~/code/js/tuto$ npm install --save dat.gui
+imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto$ npm install --save dat.gui
 ```
 
 Puis,en l'important explicitement au début du fichier `GuiTools.js`. On aura également besoin d'importer itowns.
