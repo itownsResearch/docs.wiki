@@ -40,7 +40,7 @@ Notre projet, à ce stade ressemble à ceci :
 Dans le fichier `src/main.js`, on va importer **itowns** comme un module ES6, puis créer le globe.
 
 Un élément `<div>` (#viewerDiv dans notre cas) de la page contiendra le viewer, qui sera de type Globe : 
-il sera crée en utilisant le constructeur `itowns.Globeview(viewerDiv, positionInitiale)` qui attend en paramètres le <div> conteneur, et une position initiale définie via un objet JavaScript : 
+il sera crée en utilisant le constructeur `itowns.Globeview(viewerDiv, positionInitiale)` qui attend en paramètres le `<div>` conteneur, et une position initiale définie via un objet JavaScript : 
 
 ```js
 import * as itowns from 'itowns';
