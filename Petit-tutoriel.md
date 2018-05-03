@@ -139,7 +139,7 @@ export default bati;
 ```
 La couche est de type 'geometry', et on peut lui passer un certain nombre de paramètres, outre ceux du flux wfs, notamment, le 'level' à partir duquel on affiche la couche.
 
-Les attributs 'update' et 'convert' font référence à des fonctions de callbacks qui seront utilisés pour le rendu et la mise à jour de l'affichage des features récupérées du flux.
+Les attributs 'update' et 'convert' font référence à des fonctions de callbacks qui seront utilisées pour le rendu et la mise à jour de l'affichage des features récupérées du flux.
 
 Seule 'update' est obligatoire, et on lui passera généralement une fonction pré existante, `itowns.FeatureProcessing.update`.
 
