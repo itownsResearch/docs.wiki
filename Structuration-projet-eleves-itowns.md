@@ -12,7 +12,8 @@ On l'organise alors comme un projet HTML classique, par exemple :
 
 <img src="images/eleves/simplest.png"/>
 
-avec le fichier HTML ressemblant typiquement à : 
+avec le fichier `index.html` ressemblant typiquement à : 
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -51,6 +52,16 @@ avec le fichier HTML ressemblant typiquement à :
 ```
 
 ## Un peu plus sophistiqué
+
+Au lieu de mettre un lien direct vers une release d'itowns, on va créer un projet s'appuyant sur des outils plus modernes de JavaScript : npm, node.js, et webpack.
+
+Ainsi, itowns sera ajouté comme une dépendance que l'on pourra importer comme un module dans le code Javascript.
+
+Cette manière de faire est plus rationnelle si le projet est plus conséquent, et nécessite une meilleure organisation du code.
+
+Voir tutoriel [ici](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
+
+## On doit modifier **itowns**
 
 Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
 
