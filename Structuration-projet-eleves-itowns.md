@@ -1,0 +1,93 @@
+Dans tout ce qui suit, on va supposer qu'un dépôt est déjà crée sur GitHub, par exemple `monProjetItowns`. Il est vide à ce stade et son URL est du type https://github.com/johndoe/monProjetItowns.git
+
+Une connaissance basique de Git/GitHub est requise (dépôts, branches).
+
+Exemple de [tutoriels](https://www.atlassian.com/git/tutorials/what-is-version-control).
+
+On va voir trois manières de structurer un projet.
+
+## Le plus simple
+Le projet n'a pas besoin de modifier *itowns*, et ne fait que l'utiliser : on peut inclure une release d'itowns directement dans le code source de la page (téléchargeable [ici](https://github.com/iTowns/itowns/releases/)), et il n'y a pas besoin de "tooling" supplémentaire pour le faire fonctionner. 
+On l'organise alors comme un projet HTML classique, par exemple : 
+
+**Image**
+
+avec le fichier HTML ressemblant typiquement à : 
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Simplest</title>
+    <link rel="stylesheet" type="text/css" href="styles/style.css">
+    <style type="text/css">
+    </style>
+    <script src="scripts/itowns.js"></script>
+</head>
+
+<body>
+    <div id="viewerDiv"></div>
+    <script type="text/javascript">
+        let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
+        let viewerDiv = document.getElementById('viewerDiv');
+        let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+
+
+        let promises = [];
+        itowns.Fetcher.json('./layers/JSONLayers/DARK.json').then(function (result) {
+            return globeView.addLayer(result);
+        });
+
+        globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, () => {
+            Promise.all(promises).then(function () {
+                console.log("loading layers done - el maracana")
+            })
+        });
+
+    </script>
+</body>
+
+</html>
+```
+
+## Un peu plus sophistiqué
+
+Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
+
+Une manière de faire est la suivante : 
+* On clone itowns dans le répertoire du futur projet
+```sh
+~/code/js$ git clone https://github.com/iTowns/itowns.git monProjet
+```
+* On renomme la branche *master* en *itowns*
+```sh
+~/code/js$ cd monProjet/
+~/code/js/monProjet$ git branch -m itowns
+```
+* On crée une branche vide *master*
+```sh
+~/code/js/monProjet$ git checkout --orphan master
+Basculement sur la nouvelle branche 'master'
+~/code/js/monProjet$ git rm -rf .
+```
+
+On va ensuite changer l'url de *origin* (qui pointait sur https://github.com/iTowns/itowns.git, puisqu'on est parti de là avec le `git clone` du départ) vers notre dépôt GitHub : 
+```sh
+~/code/js/monProjet$ git remote set-url origin https://github.com/johndoe/monProjetItowns.git
+```
+Enfin, on pourra classiquement pusher nos modifications vers notre dépôt : 
+```sh
+~/code/js/monProjet$ git push origin master
+```
+ou, pour les modifications apportées à notre branche correspondant au code d'itowns
+```sh
+~/code/js/monProjet$ git push origin itowns
+```
+
+Pour avoir une démo "live" du site, il suffira ensuite de changer dans les paramètres du projet : 
+
+Settings > Github pages > Source > master branch (puis "Save")
+
+pour que le site soit accessible à l'adresse https://johndoe.github.io/monProjetItowns
+
+Si le projet est du type webpack, on n'oubliera pas de commiter le bundle (en général le dossier dist/), et à ne pas le mettre dans le fichier `.gitignore`...
