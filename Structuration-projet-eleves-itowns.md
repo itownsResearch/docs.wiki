@@ -63,7 +63,11 @@ Voir tutoriel [ici](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
 
 ## On doit modifier **itowns**
 
-Le but est d'organiser un projet basé sur **itowns**, comme un dépôt git dont une branche contient le code source d'itowns, et la branche master contient le code source du projet.
+Cette partie suppose qu'on soit familiarisé au développement avec npm/webpack, comme décrit à la section précédente.
+
+Le but est d'organiser un projet basé sur **itowns**, comme un dépôt Git dont une branche contiendra le code source d'itowns, et la branche master contiendra le code source du projet.
+
+<img src="images/eleves/itowns_master.png">
 
 Une manière de faire est la suivante : 
 * On clone itowns dans le répertoire du futur projet
@@ -86,7 +90,7 @@ On va ensuite changer l'url de *origin* (qui pointait sur https://github.com/iTo
 ```sh
 ~/code/js/monProjet$ git remote set-url origin https://github.com/johndoe/monProjetItowns.git
 ```
-Enfin, on pourra classiquement pusher nos modifications vers notre dépôt : 
+Enfin, on pourra créer notre projet dans master, et "pusher" nos modifications vers notre dépôt : 
 ```sh
 ~/code/js/monProjet$ git push origin master
 ```
@@ -95,10 +99,49 @@ ou, pour les modifications apportées à notre branche correspondant au code d'i
 ~/code/js/monProjet$ git push origin itowns
 ```
 
-Pour avoir une démo "live" du site, il suffira ensuite de changer dans les paramètres du projet : 
+Pour installer itowns comme une dépendance dans notre projet (branche *master*), depuis notre branche  *itowns*, on va fabriquer le module sous forme d'une archive tgz, à l'aide de npm, en faisant :
+```sh
+~/code/js/monProjet$ git checkout itowns
+Basculement sur la branche 'itowns'
+~/code/js/monProjet$ npm pack
+```
+Ceci va créer un fichier appelé `itowns-2.x.y.tgz`. Et c'est à partir de ce fichier qu'on va installer itowns dans notre branche *master*. 
+On fait donc 
+```sh
+~/code/js/monProjet$ git push origin itowns
+```
+pour avoir accès au fichier en ligne.
 
+À cette étape, le `npm pack` aura créé des fichiers (un dossier `lib` et des fichiers `itowns*.js` et `debug*.js`) ignorés sur la branche *itowns* à cause du `.gitignore`, mais qui vont se retrouver sur la branche *master*.
+On prendra soin de ne pas les commiter non plus, en ajoutant dans le .gitignore du *master* :
+```sh
+/lib/
+/dist/itowns*
+/dist/debug*
+```
+
+Pour installer notre module *itowns* fraîchement déployé sur GitHub, on fera :
+```sh
+~/code/js/monProjet$ npm install https://github.com/ilokhat/test_itowns/raw/itowns/itowns-2.x.y.tgz --save
+```
+Si tout se passe bien, l'entrée correspondante dans le `package.json` sera comme suit :
+```
+...
+  "dependencies": {
+    "itowns": "https://github.com/ilokhat/test_itowns/raw/itowns/itowns-2.3.0.tgz",
+    "proj4": "^2.4.4",
+    "three": "^0.89.0",
+    "three.meshline": "^1.0.3"
+  }
+...
+```
+
+ ## Astuce
+Pour avoir une démo "live" du site, il suffit ensuite, dans les paramètres du projet (onglet "Settings" du dépôt GitHub), à l'entrée "GitHub Pages", de changer la configuration de "Source" de "None" à "master branch"
+
+<img src="images/eleves/github_pages.png" >
 Settings > Github pages > Source > master branch (puis "Save")
 
 pour que le site soit accessible à l'adresse https://johndoe.github.io/monProjetItowns
 
-Si le projet est du type webpack, on n'oubliera pas de commiter le bundle (en général le dossier dist/), et à ne pas le mettre dans le fichier `.gitignore`...
+Si le projet est du type webpack, on n'oubliera pas de commiter le bundle (en général dans le dossier dist/), et donc de ne pas le mettre dans le fichier `.gitignore`...
