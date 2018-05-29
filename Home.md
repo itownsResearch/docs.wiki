@@ -6,4 +6,4 @@ You can start with this [setup tutorial](Mise-en-place-d'un-environnement-de-d%C
 ### Tutorials
 **WIP**
 
-[Basic data loading, picking, ...](https://github.com/itownsResearch/docs-misc/wiki/Petit-tutoriel)
+[Basic data loading, picking, ...](Petit-tutoriel)
