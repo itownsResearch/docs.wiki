@@ -10,7 +10,7 @@ On va voir trois manières de structurer un projet.
 Le projet n'a pas besoin de modifier *itowns*, et ne fait que l'utiliser : on peut inclure une release d'itowns directement dans le code source de la page (téléchargeable [ici](https://github.com/iTowns/itowns/releases/)), et il n'y a pas besoin de "tooling" supplémentaire pour le faire fonctionner. 
 On l'organise alors comme un projet HTML classique, par exemple : 
 
-**Image**
+<img src="images/eleves/simplest.png"/>
 
 avec le fichier HTML ressemblant typiquement à : 
 ```html
