@@ -60,13 +60,7 @@ import * as itowns from 'itowns';
 ...
 ```
 
-Remarque : ~~ne fonctionne pas parfaitement.. Par contre~~
-```js
-import * as itowns from '../node_modules/itowns/dist/itowns';
-```
-~~semble donner de meilleurs résultats, mais du coup limite en partie l'intérêt du npm install..~~
-résolu ?
--  Eventuellement d'autres dossiers pour le css, les données, etc..
+-  Éventuellement d'autres dossiers pour le css, les données, etc..
 
 ### Création du bundle javascript
 
@@ -147,5 +141,3 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
     "three.meshline": "^1.0.3"
   }}
 ```
-TODO tomorrow
-adding rasterised json, GUI, vector layer..
