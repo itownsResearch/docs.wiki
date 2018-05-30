@@ -65,7 +65,7 @@ Voir tutoriel [ici](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
 
 Cette partie suppose qu'on soit familiarisé au développement avec npm/webpack, comme décrit à la section précédente.
 
-Le but est d'organiser un projet basé sur **itowns**, comme un dépôt Git dont une branche contiendra le code source d'itowns, et la branche master contiendra le code source du projet.
+Le but est d'organiser un projet basé sur **itowns**, comme un dépôt Git dont une branche contiendra le code source d'itowns, et la branche master contiendra le code source du projet. Un exemple est disponible [ici](https://github.com/itownsResearch/projet_eleve_branche_itowns/tree/master).
 
 <img src="images/eleves/itowns_master.png">
 
