@@ -25,7 +25,6 @@ git push -u origin master
 
 5. Fetch the master branch of the `itowns` project to a local `itowns` branch and push it to your repository.
 ```
-echo 'intialize the itowns branch from the itowns master branch'
 git fetch itowns master:itowns
 git push -u origin itowns
 ```
