@@ -30,14 +30,14 @@ git fetch itowns master:itowns
 git push -u origin itowns
 ```
 
-3. Go to your `itowns` branch, install, build and publish it
+6. Go to your `itowns` branch, install, build and publish it
 ```
 git checkout itowns
 npm install
 npm run build
 ```
 
-4. Go to your `master` branch, install, build and publish it
+7. Go to your `master` branch, install, build and publish it
 ```
 git checkout master
 npm install
