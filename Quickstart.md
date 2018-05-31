@@ -43,14 +43,16 @@ git push -u origin itowns
 ```
 
 ## 6. Build `itowns`
-Go to your `itowns` branch, install, build and publish it (`npm install` already calls `npm run build`)
-
+Go to your `itowns` branch, install, build and publish it
 ```
 git checkout package-lock.json
 git checkout itowns
 npm install
+# work on it, edit the code
+npm run build
 ```
-`git checkout package-lock.json` is required to discard any modification that `npm install` may have produced, to let us go out of this branch untouched.
+* `npm install` already calls `npm run build`, so you can skip it if you do not edit itowns' code
+* `git checkout package-lock.json` is required to discard any modification that `npm install` may have produced, to let us go out of this branch untouched.
 
 ## 7. Build `master`
 Go to your `master` branch, install, build and publish it
@@ -58,6 +60,7 @@ Go to your `master` branch, install, build and publish it
 git checkout package-lock.json
 git checkout master
 npm install
+# work on it, edit the code
 npm run build
 ```
 ## 8. Deploy to `gh-pages`
