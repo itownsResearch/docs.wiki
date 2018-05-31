@@ -1,15 +1,21 @@
-1. [Create a bare public repository on GitHub](https://github.com/new) (or any other git server)
+## 1. Create an empty public repository
+* [Create a repository on GitHub](https://github.com/new) or any other git server
+* Fill in the project name
+* If required, click on `Owner` to select an organisation rather than your username
+* Write an informative description
+* Keep the minimal options
 
-(image)
+![create-repository](https://user-images.githubusercontent.com/7373521/40793691-63edb804-64fd-11e8-985a-c9913a532862.png)
 
-2. Create a empty new local repository `myProject` (or any name of your choice)
+## 2. Create a new empty local repository 
 ```
 mkdir myProject
 cd myProject
 git init
 ```
 
-3. Configure remotes (replace `myUser` and `myProject` to match your new repository)
+## 3. Configure remotes
+Replace `myUser` and `myProject` to match your new repository. You can change the `quickstart` and `itowns` remotes to base your work alternative repositories
 
 ```
 git remote add origin https://github.com/myUser/myProject.git
@@ -17,28 +23,35 @@ git remote add quickstart https://github.com/itownsResearch/simplest_webpack_exa
 git remote add itowns https://github.com/itownsResearch/itowns.git
 ```
 
-4. Pull the master branch of the `quickstart` project to the local `master` branch and push it to your repository.
+## 4. Setup `master` branch
+Pull the `master` branch of the `quickstart` project to the local `master` branch and push it to your repository.
 ```
 git pull quickstart master:master
 git push -u origin master
 ```
 
-5. Fetch the master branch of the `itowns` project to a local `itowns` branch and push it to your repository.
+## 5. Setup `itowns` branch
+Fetch the master branch of the `itowns` project to a local `itowns` branch and push it to your repository.
 ```
 git fetch itowns master:itowns
 git push -u origin itowns
 ```
 
-6. Go to your `itowns` branch, install, build and publish it
+## 6. Build `itowns`
+Go to your `itowns` branch, install, build and publish it
 ```
 git checkout itowns
 npm install
 npm run build
 ```
 
-7. Go to your `master` branch, install, build and publish it
+## 7. Build `master`
+Go to your `master` branch, install, build and publish it
 ```
 git checkout master
 npm install
 npm run build
 ```
+## 8. Deploy to `gh-pages`
+git push gh-pages
+[Enjoy your demo on myUser.github.io/myProject](https://myUser.github.io/myProject)
