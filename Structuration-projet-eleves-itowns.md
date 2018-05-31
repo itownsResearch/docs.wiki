@@ -11,7 +11,7 @@ On va voir trois manières de structurer un projet, du plus simple au plus compl
 
 ***
 
-## Projet sans Webpack
+## 1. Projet sans Webpack
 Le projet n'a pas besoin de modifier *itowns*, et ne fait que l'utiliser : on peut inclure une release d'itowns directement dans le code source de la page (téléchargeable [ici](https://github.com/iTowns/itowns/releases/)), et il n'y a pas besoin de "tooling" supplémentaire pour le faire fonctionner (tel que webpack). 
 On l'organise alors comme un projet HTML classique, par exemple : 
 
@@ -56,17 +56,17 @@ avec le fichier `index.html` ressemblant typiquement à :
 </html>
 ```
 
-## Projet Webpack sans modifications dans itowns
+## 2. Projet Webpack sans modifications dans itowns
 
 Au lieu de mettre un lien direct vers une release d'itowns, on va créer un projet s'appuyant sur des outils plus modernes de JavaScript : npm, node.js, et webpack.
 
 Ainsi, itowns sera ajouté comme une dépendance que l'on pourra importer comme un module dans le code Javascript.
 
-Cette manière de faire est plus rationnelle si le projet est plus conséquent, et nécessite une meilleure organisation du code.
+Cette manière de faire est plus rationnelle si le projet est plus conséquent, nécessite une meilleure organisation du code et/ou désire s'appuyer sur des librairies javascript déployées sur [www.npmjs.com](https://www.npmjs.com/).
 
 Voir tutoriel [ici](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
 
-## Projet Webpack avec modifications dans itowns
+## 3. Projet Webpack avec modifications dans itowns
 
 Cette partie suppose qu'on soit familiarisé au développement avec npm/webpack, comme décrit à la section précédente.
 
