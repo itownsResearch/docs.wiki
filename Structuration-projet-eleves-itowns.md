@@ -77,7 +77,7 @@ Le but est d'organiser un projet basé sur **itowns**, comme un dépôt Git dont
 Une manière de faire est la suivante : 
 * On clone itowns dans le répertoire du futur projet
 ```sh
-~/code/js$ git clone https://github.com/iTowns/itowns.git monProjet
+~/code/js$ git clone --single-branch https://github.com/iTowns/itowns.git monProjet
 ```
 * On renomme la branche *master* en *itowns*
 ```sh
@@ -140,7 +140,9 @@ Quant aux modifications du projet(sur la branche *master*), on les "pushera" ver
 ~/code/js/monProjet$ git push origin master
 ```
 
- ## Astuce
+***
+
+ ## Astuce: Utilisation de github pour mettre en place une démo en ligne
 Pour avoir une démo "live" du site, il suffit ensuite, dans les paramètres du projet (onglet "Settings" du dépôt GitHub), à l'entrée "GitHub Pages", de changer la configuration de "Source" de "None" à "master branch"
 
 <img src="images/eleves/github_pages.png" >
