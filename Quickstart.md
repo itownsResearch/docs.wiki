@@ -1,3 +1,8 @@
+disclaimer : this does not work yet (dist files are erased when switching branches and gh-pages contain src and config files...)
+
+## 0. Requirements
+This tutorial relies on a console shell and a working install of git and npm
+
 ## 1. Create an empty public repository
 * [Create a repository on GitHub](https://github.com/new) or any other git server
 * Fill in the project name
@@ -38,20 +43,30 @@ git push -u origin itowns
 ```
 
 ## 6. Build `itowns`
-Go to your `itowns` branch, install, build and publish it
+Go to your `itowns` branch, install, build and publish it (`npm install` already calls `npm run build`)
+
 ```
+git checkout package-lock.json
 git checkout itowns
 npm install
-npm run build
 ```
+`git checkout package-lock.json` is required to discard any modification that `npm install` may have produced, to let us go out of this branch untouched.
 
 ## 7. Build `master`
 Go to your `master` branch, install, build and publish it
 ```
+git checkout package-lock.json
 git checkout master
 npm install
 npm run build
 ```
 ## 8. Deploy to `gh-pages`
-git push gh-pages
+```
+git checkout package-lock.json
+git branch -D gh-pages
+git checkout -b gh-pages
+git add -f dist/
+git commit -m 'dist'
+git push -f -u origin gh-pages
+```
 [Enjoy your demo on myUser.github.io/myProject](https://myUser.github.io/myProject)
