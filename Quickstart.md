@@ -73,3 +73,43 @@ git commit -m 'dist'
 git push -f -u origin gh-pages
 ```
 [Enjoy your demo on myUser.github.io/myProject](https://myUser.github.io/myProject)
+
+
+***
+
+WIP, for an alternative setup:
+
+```
+#!/bin/bash
+
+PROJECT='myProject'
+USER='mbredif'
+QUICKSTART='https://github.com/itownsResearch/simplest_webpack_example.git'
+ITOWNS='https://github.com/itownsResearch/itowns.git'
+
+mkdir $PROJECT
+cd $PROJECT
+
+# Setup the master branch and clone it in the $PROJECT/itowns directory
+# Initialize the repository
+mkdir master
+cd master
+git init
+git remote add origin https://$USER@github.com/$USER/$PROJECT.git
+git remote add quickstart $QUICKSTART
+git remote add itowns $ITOWNS
+
+git pull quickstart master:master
+git push -u origin master
+
+# Setup the itowns branch and clone it in the $PROJECT/itowns directory
+git fetch itowns master:itowns
+git push -u origin itowns
+
+git branch -D itowns
+git clone --single-branch -b itowns `git ls-remote --get-url origin` ../itowns
+
+npm install file:../itowns
+
+npm run build && npm run server
+```
