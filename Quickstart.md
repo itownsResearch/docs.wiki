@@ -15,11 +15,20 @@ The nice thing is that, given a `myproject` repository on GitHub, the branch nam
 
 For the impatient, you can use this [script](https://raw.githubusercontent.com/itownsResearch/itowns-quickstart/master/scripts/create_project.sh)
 
+**If you run Windows, see next part for some tips to alleviate the pain of running a bash script..**
+
 Just `wget` it where you want, e.g : 
 ``` sh
-myAwesomeShell:~/projects$ wget https://raw.githubusercontent.com/itownsResearch/itowns-quickstart/master/scripts/create_project.sh
+wget https://raw.githubusercontent.com/itownsResearch/itowns-quickstart/master/scripts/create_project.sh
 ```
-Then modify `USER` and `PROJECT` variables adequately, and run the script. It will create the following directory tree : 
+or if you'd rather use Curl : 
+``` sh
+curl -O https://raw.githubusercontent.com/itownsResearch/itowns-quickstart/master/scripts/create_project.sh
+```
+
+Then modify `USER` and `PROJECT` variables adequately, and run the script, it will ask you for your password several times... 
+
+It will create the following directory tree : 
 ```
 your-project-name
  └─ master # a clone of the master branch of the QUICKSTART repository
@@ -28,6 +37,11 @@ your-project-name
  └─ publish.sh
 ```
 Running the `publish.sh` script will keep the changes in `master` synced with `gh-pages`.
+
+The rest of the tutorial is basically a step by step guide of the script.
+
+
+
 
 ## 0. Requirements
 This tutorial relies on a bash shell and a working install of git and npm (and curl if you want to create the repository using the command line rather than by browsing [GitHub](https://github.com/new)).
@@ -41,6 +55,35 @@ ITOWNS="https://github.com/itownsResearch/itowns.git"
 BRANCH_QUICKSTART="master"
 BRANCH_ITOWNS="master"
 ```
+### 0.A In a Windows environment..
+* Install Nodejs from [here](https://nodejs.org/dist/v8.11.3/node-v8.11.3-x64.msi)
+* Install a terminal emulator having bash and Git : [Cmder](https://github.com/cmderdev/cmder/releases/download/v1.3.6/cmder.zip). It's just a zip you can extract somewhere
+* Get a version of [Curl](https://curl.haxx.se/) (for example this [one](https://bintray.com/artifact/download/vszakats/generic/curl-7.60.0-win64-mingw.zip))
+* Extract the content of the curl's archive `bin`'s directory in you `Cmder`'s bin subdirectory : 
+```
+Cmder 
+ └─ bin 
+     └─ alias.bat
+     └─ curl.exe
+     └─ curl-ca-bundle.crt
+     └─ libcurl-x64.dll
+     └─ Readme.md
+ └─ config
+ └─ icons
+ └─ vendor
+ └─ Cmder.exe
+ └─ ...
+```
+
+* In `Cmder`, eventually set the proxy if you need
+```sh
+set https_proxy=http://proxy.ign.fr:3128
+```
+* Run the script with
+```sh
+bash create_project.sh
+```
+
 
 ## 1. Create an empty public repository
 ### 1.A Manual creation (browser)
