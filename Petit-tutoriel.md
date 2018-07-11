@@ -24,13 +24,15 @@ Le fichier html contiendra un élément `div` pour la fenêtre de visualisation 
 </body>
 </html>
 ```
-Le fichier css pourra ressembler à ceci : 
+Le fichier `style.css` pourra ressembler à ceci : 
 ```css
 html {height: 100%}
 body { margin: 0; overflow:hidden; height:100%}
 #viewerDiv {margin : auto auto; width: 100%; height: 100%; padding: 0;}
 ```
 On va utiliser la version courante d'itowns en clonant la branche [master](https://github.com/iTowns/itowns.git) et en créant le module npm nous-même  (procédure décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks)).
+
+**Le tutoriel a été testé avec le commit [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
 
 Notre projet, à ce stade ressemble à ceci : 
 
