@@ -1,12 +1,22 @@
 On supposera que l'environnement de travail a été configuré (voir [ici](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement)), et on se place dans le cadre d'un projet qu'on va architecturer avec webpack (comme l'[exemple](https://github.com/itownsResearch/simplest_webpack_example)).
 
+**TL;DR**
+```sh
+mkdir tuto
+cd tuto
+npm init
+npm install webpack --save-dev
+npm install webpack-cli --save-dev
+
+```
+
 Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns** et un peu de JavaScript. Il ne fait aucunement figure d'autorité.
 
 Le code l'illustrant est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
 ## Structure de base
 Outre les habituels fichiers `package.json` et `webpack.config.js`, caractéristiques d'un développement node/npm/webpack , le projet est structuré de manière classique : 
 * Un fichier `index.html` à la racine
-* Un sous-dossier css
+* Un sous-dossier css contenant un fichier `style.css`
 * Un sous-dossier src pour le code JavaScript
 
 Le fichier html contiendra un élément `div` pour la fenêtre de visualisation d'**itowns**, et une balise `<script>` pour le code JavaScript.
