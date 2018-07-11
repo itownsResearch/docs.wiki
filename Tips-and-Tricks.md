@@ -13,16 +13,19 @@ Au lieu de faire l'habituel
 ```sh
 npm install itowns --save
 ```
-pour télécharger la version la plus récente déployée du package, on va plutôt d'abord cloner le dépôt itowns (et éventuellement se placer sur la branche qui nous intéresse), puis à la base du répertoire, on va lancer
+pour télécharger la version la plus récente déployée du package, on va plutôt d'abord cloner le dépôt itowns (et éventuellement se placer sur la branche qui nous intéresse), puis à la base du répertoire, on va lancer `npm pack`
 
 ```sh
+git clone https://github.com/iTowns/itowns.git
+cd itowns
+npm install
 npm pack
 ```
 ce qui aura pour effet de créer une archive (tarball en .tgz) avec un nom comme `itowns-2.3.0.tgz`
 
 On peut ensuite dans notre projet installer cette version d'itowns directement du tarball : 
 ```sh
-npm install itowns-2.3.0.tgz
+npm install /chemin/vers/itowns-2.3.0.tgz
 ```
 Dans le `package.json` de notre projet la dépendance à itowns aura alors la forme suivante
 ```js
