@@ -15,6 +15,7 @@ Le fichier html contiendra un élément `div` pour la fenêtre de visualisation 
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="stylesheet" type="text/css" href="css/style.css">
     <title>Basic tuto</title>
 </head>
 <body>
