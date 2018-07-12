@@ -27,7 +27,13 @@ On peut ensuite dans notre projet installer cette version d'itowns directement d
 ```sh
 npm install /chemin/vers/itowns-2.3.0.tgz
 ```
-Dans le `package.json` de notre projet la dépendance à itowns aura alors la forme suivante
+Ne pas oublier d'installer les dépendances d'itowns également : 
+```sh
+npm install proj4 --save
+npm install three@0.89.0 --save
+npm install three.meshline --save
+```
+Dans le `package.json` de notre projet la dépendance à itowns aura alors la forme `file:fichier.tgz` : 
 ```js
 ...
   },
