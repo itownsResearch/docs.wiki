@@ -182,4 +182,5 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
 }
 ```
 La manière typique de fonctionner est de lancer dans un terminal, à la base du projet, le script de build ou d'autobuild, et dans un autre, le serveur web de développement : 
+
 <img src="images/itowns_dev_workflow.png"/>
