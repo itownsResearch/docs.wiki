@@ -5,7 +5,7 @@ Un code illustrant ce tutoriel est disponible [ici](https://github.com/itownsRes
 Version utilisée : ECMAScript 2015
 
 ## Outils
-* **Nodejs**: plateforme javascript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
+* **Node.js**: plateforme javascript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
 * **npm**: gestionnaire de paquets javascript. À la fois dépôt de librairies javascript et gestionnaire de dépendances (sorte de Maven pour javascript)
 * **webpack**: Permet de créer un "bundle" javascript à partir d'un code organisé en modules : fichier unique qui contiendra tout le code des dépendances et chargé par le navigateur. Il y a donc une phase de build pour le créer
 * **webpack-dev-server**: serveur web de développement qui permet de recharger automatiquement le code dans le navigateur lorsqu'il est modifié<br>
@@ -13,15 +13,15 @@ Alternative: **http-server**
 
 ## Création d'un projet
 
--   créer le répertoire de base (ex : `mkdir myproj`)
--   créer un fichier package.json à la base du projet (ici myproj/) avec `npm init` (parmi les questions posées, "entry point" correspondra au point d'entrée du programme à "bundler", typiquement le "main" dans un dérivé de C)
+- créer le répertoire de base (ex : `mkdir myproj`)
+- créer un fichier package.json à la base du projet (ici myproj/) avec `npm init` (parmi les questions posées, "entry point" correspondra au point d'entrée du programme à "bundler", typiquement le "main" dans un dérivé de C)
 
 <img src="images/npm_init.png" width=500 />
 
 -   ajouter les outils utiles au développement 
     -   *webpack* comme dépendance de développement : `npm install webpack --save-dev` puis `npm install webpack-cli --save-dev`
     -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
-    -   alternativement, on peut installer *http-server* de manière globale : `npm install http-server -g`
+    -   alternativement, on peut installer *http-server* de manière globale : `sudo npm install http-server -g` sur une distribution Linux utilisant `sudo`
 
 L'option `--save-dev` indique que la dépendance ne sert qu'au développement et ne sera pas bundlé dans le fichier qu'on obtiendra en fin de "compilation"..
 
