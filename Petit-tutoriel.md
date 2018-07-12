@@ -86,11 +86,9 @@ html {height: 100%}
 body { margin: 0; overflow:hidden; height:100%}
 #viewerDiv {margin : auto auto; width: 100%; height: 100%; padding: 0;}
 ```
-On va utiliser la version courante d'itowns en clonant la branche [master](https://github.com/iTowns/itowns.git) et en créant le module npm nous-même  (procédure décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks)).
-
-**Le tutoriel a été testé avec le commit [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
-
 ## Création du globe
+Plutôt qu'utiliser la version **d'itowns** déployée sur les dépôts npm, on va cloner la branche master de la version courante du [dépôt GitHub](https://github.com/iTowns/itowns.git) et créer nous-même le module à importer (procédure décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks)).
+**Le tutoriel, au moment de son écriture, a été testé avec le commit [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
 
 Dans le fichier `src/main.js`, on va importer **itowns** comme un [module ES6](https://www.jvandemo.com/a-10-minute-primer-to-javascript-modules-module-formats-module-loaders-and-module-bundlers/), puis créer le globe.
 
