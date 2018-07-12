@@ -9,17 +9,54 @@ Le but de ce tutoriel, est de voir comment intégrer quelques sources de donnée
 La documentation **d'itowns** est disponible sur le [site du projet](http://www.itowns-project.org/).
 
 Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
-## Structure de base
-**TL;DR**
+***  
+**<TL;DR>**
 
+Créer rapidement la structure de base du projet, ajouter webpack comme dépendance, et installer le serveur de développement `http-server` : 
 ```sh
 mkdir tuto
 cd tuto
 npm init
 npm install webpack --save-dev
 npm install webpack-cli --save-dev
+sudo npm install http-server -g
 ```
 
+Modifier `package.json` pour ajouter des scripts de build dans sa partie "scripts": 
+```js
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --mode development --progress",
+    "autobuild": "webpack --mode development --progress --watch"
+  }
+```
+
+Et `webpack.config.js` pour indiquer les sources en entrée et sortie: 
+```js
+const path = require('path');
+
+module.exports = {
+    entry: './src/main.js',
+    output: {
+        path: path.resolve(__dirname, "dist"),
+        filename: 'bundle.js'
+    },
+};
+```
+Ainsi on pourra autobuilder le projet en se mettant à la racine et en lançant : 
+```sh
+~/code/tuto$ npm run autobuild
+```
+Et dans un autre terminal, toujours à la base du projet, on lancera le serveur web : 
+```sh
+~/code/tuto$ http-server
+```
+Dans le navigateur web le projet est alors généralement accessible à l'adresse `http://localhost:8080`.
+
+**</TL;DR>**
+*** 
+
+## Structure de base
 
 Outre les habituels fichiers `package.json` et `webpack.config.js`, caractéristiques d'un développement node/npm/webpack , le projet est structuré de manière classique : 
 * Un fichier `index.html` à la racine
@@ -57,7 +94,7 @@ Notre projet, à ce stade ressemble à ceci :
 
 ## Création du globe
 
-Dans le fichier `src/main.js`, on va importer **itowns** comme un module ES6, puis créer le globe.
+Dans le fichier `src/main.js`, on va importer **itowns** comme un [module ES6](https://www.jvandemo.com/a-10-minute-primer-to-javascript-modules-module-formats-module-loaders-and-module-bundlers/), puis créer le globe.
 
 Un élément `<div>` (#viewerDiv dans notre cas) de la page contiendra le viewer, qui sera de type Globe : 
 il sera crée en utilisant le constructeur `itowns.Globeview(viewerDiv, positionInitiale)` qui attend en paramètres le `<div>` conteneur, et une position initiale définie via un objet JavaScript : 
