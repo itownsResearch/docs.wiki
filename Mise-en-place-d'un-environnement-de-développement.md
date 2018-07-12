@@ -91,39 +91,53 @@ import * as itowns from 'itowns';
 
 On peut construire le bundle en invoquant directement *webpack*, par exemple comme suit :
 ```sh
-./node_modules/.bin/webpack src/main.js --output dist/bundle.js
+./node_modules/.bin/webpack --mode development src/main.js --output dist/bundle.js
 ```
 Mais c'est vite fastidieux, et on peut l'automatiser en créant un fichier de configuration nommé `webpack.config.js` à la base du projet qui contiendra :
 ```js
+const path = require('path');
+
 module.exports = {
     entry: './src/main.js',
     output: {
-        filename: './dist/bundle.js'
+        path: path.resolve(__dirname, "dist"),
+        filename: 'bundle.js'
     },
 };
 ```
-Il suffira maintenant de lancer webpack sans arguments pour construire `dist/bundle.js` :
+Il suffira maintenant de lancer webpack sans indiquer les fichiers source ni le chemin du bundle à construire :
 ```sh
-./node_modules/.bin/webpack
+./node_modules/.bin/webpack --mode development
 ```
 C'est mieux mais encore fastidieux. On peut encore automatiser le processus en utilisant npm. On va modifier package.json, en ajoutant (ou en créant) dans une partie script :
 
 ```js
-"scripts": {
-  "test": "echo \"Error: no test specified\" && exit 1",
-  "build": "webpack --progress",
-  "autobuild": "webpack --progress --watch"
-}
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --mode development --progress",
+    "autobuild": "webpack --mode development --progress --watch"
+  },
 ```
 Maintenant on pourra construire le bundle via :
 ```sh
 npm run build
 ```
-Ou, en utilisant l'option --watch, permettre que le bundle se reconstruise automatiquement à chaque fois qu'on modifie et sauvegarde le code :
+ou 
 ```sh
 npm run autobuild
 ```
-On pourra aussi utiliser à cet effet le serveur de développement webpack-dev-server qui lui va lancer un serveur web, et recharger le code en live dans le navigateur à chaque modification, en ajoutant dans package.json, toujours dans la partie scripts :
+La seule différence entre ces deux scripts (qu'on aurait pu appeler comme on veut..) est l'option `--watch` qui permet que le bundle se reconstruise automatiquement à chaque fois qu'on modifie et sauvegarde le code.
+
+Une fois qu'on a le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet, par exemple en lançant à la base du projet : 
+```sh
+user@machine:~/code/js/monproj$ http-server 
+Starting up http-server, serving ./
+Available on:
+  http://127.0.0.1:8080
+  http://172.16.2.170:8080
+Hit CTRL-C to stop the server
+```
+On pourrait aussi utiliser à cet effet le serveur de développement webpack-dev-server qui va lancer un serveur web, et recharger le code en live dans le navigateur à chaque modification (ça buggue quand même parfois, et il faut forcer le rechargement...). On ajoute dans package.json, toujours dans la partie scripts :
 ```js
   "server": "webpack-dev-server --open --hot --inline"
 ```
@@ -137,6 +151,7 @@ puis
 sudo sysctl -p
 ```
 ou l'ajouter de manière permanente dans `/etc/sysctl.conf`
+
 
 Le fichier `package.json` ressemble à ceci normalement à cette étape :
 
