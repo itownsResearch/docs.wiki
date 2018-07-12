@@ -162,7 +162,7 @@ Et on a en "recompilant" :
 ## Ajout d'un flux WFS
 On va maintenant ajouter des bâtiments de la BDTopo, toujours en utilisant la méthode `addLayer`.
 
-Pour se faire, toujours dans `src/layers/` on va créer un fichier `bati.js`, dans lequel on va décrire la couche WFS (de manière similaire à ce qu'on peut voir dans les exemples d'**itowns**, comme [ici](https://github.com/iTowns/itowns/blob/master/examples/globe_wfs_extruded.js)) : 
+Pour se faire, toujours dans `src/layers/` on va créer un fichier `bati.js`, dans lequel on va décrire la couche WFS (de manière similaire à ce qu'on peut voir dans les exemples d'**itowns**, comme [ici](https://github.com/iTowns/itowns/blob/master/examples/globe_wfs_extruded.html)) : 
 ```js
 import * as itowns from 'itowns';
 import * as THREE from 'three';
