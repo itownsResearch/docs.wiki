@@ -1,8 +1,15 @@
-On supposera que l'environnement de travail a été configuré (voir [ici](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement)), et on se place dans le cadre d'un projet qu'on va architecturer avec webpack (comme l'[exemple](https://github.com/itownsResearch/simplest_webpack_example)).
+Les prérequis minimums pour ce tutoriel sont : 
+* [Node.js 8.x.x](https://nodejs.org/en/) et npm
+* Git
+* une certaine familiarité avec du JavaScript moderne (>= ES6, Node.js)
+* [webpack](https://webpack.js.org/) comme "bundler".
 
-Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns** et un peu de JavaScript. Il ne fait aucunement figure d'autorité.
+Un possible, mais limité, point d'entrée, peut se trouver [ici](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
 
-Le code l'illustrant est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
+Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns**. Il ne fait aucunement figure d'autorité.
+La documentation **d'itowns** est disponible sur le [site du projet](http://www.itowns-project.org/).
+
+Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
 ## Structure de base
 **TL;DR**
 
