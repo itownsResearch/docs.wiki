@@ -2,7 +2,7 @@ Un code illustrant ce tutoriel est disponible [ici](https://github.com/itownsRes
 
 ## Javascript
 
-Version utilisée : ECMAScript 2015
+Version utilisée >= ECMAScript 2015
 
 ## Outils
 * **Node.js**: plateforme JavaScript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
@@ -87,7 +87,7 @@ import * as itowns from 'itowns';
 
 -  Éventuellement d'autres dossiers pour le css, les données, etc..
 
-### Création du bundle javascript
+### Création du bundle JavaScript
 
 On peut construire le bundle en invoquant directement *webpack*, par exemple comme suit :
 ```sh
@@ -128,7 +128,7 @@ npm run autobuild
 ```
 La seule différence entre ces deux scripts (qu'on aurait pu appeler comme on veut..) est l'option `--watch` qui permet que le bundle se reconstruise automatiquement à chaque fois qu'on modifie et sauvegarde le code.
 
-Une fois qu'on a le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet, par exemple en lançant à la base du projet : 
+Une fois qu'on a le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet. Par exemple, si on a installé http-server on le lance à la base du projet : 
 ```sh
 user@machine:~/code/js/monproj$ http-server 
 Starting up http-server, serving ./
@@ -137,7 +137,7 @@ Available on:
   http://172.16.2.170:8080
 Hit CTRL-C to stop the server
 ```
-On pourrait aussi utiliser à cet effet le serveur de développement webpack-dev-server qui va lancer un serveur web, et recharger le code en live dans le navigateur à chaque modification (ça buggue quand même parfois, et il faut forcer le rechargement...). On ajoute dans package.json, toujours dans la partie scripts :
+On pourrait aussi utiliser à cet effet le serveur de développement webpack-dev-server qui permet de recharger le code en live dans le navigateur à chaque modification (ça buggue quand même parfois, et il faut forcer le rechargement...). On ajoute dans package.json, toujours dans la partie scripts :
 ```js
   "server": "webpack-dev-server --open --hot --inline"
 ```
@@ -157,27 +157,29 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
 
 ```js
 {
-  "name": "myproj",
-  "version": "1.0.0",
-  "description": "",
-  "main": "./src/main.js",
-  "scripts": {
+ "name": "myproj",
+ "version": "1.0.0",
+ "description": "",
+ "main": "./src/main.js",
+ "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "webpack --progress",
-    "autobuild": "webpack --progress --watch",
-    "server": "webpack-dev-server --open --hot --inline"
+    "build": "webpack --mode development --progress",
+    "autobuild": "webpack --mode development --progress --watch"
   },
-  "author": "",
+  "author": "imran",
   "license": "ISC",
   "devDependencies": {
-    "webpack": "^4.1.1",
-    "webpack-cli": "^2.0.12",
-    "webpack-dev-server": "^3.1.1"
+    "webpack": "^4.15.1",
+    "webpack-cli": "^3.0.8",
+    "webpack-dev-server": "^3.1.4"
   },
   "dependencies": {
-    "itowns": "^2.3.0",
+    "itowns": "file:itowns-2.3.0.tgz",
     "proj4": "^2.4.4",
     "three": "^0.89.0",
     "three.meshline": "^1.0.3"
-  }}
+  }
+}
 ```
+La manière typique de fonctionner est de lancer dans un terminal, à la base du projet, le script de build ou d'autobuild, et dans un autre, le serveur web de développement : 
+<img src="images/itowns_dev_workflow.png"/>
