@@ -105,7 +105,7 @@ module.exports = {
     },
 };
 ```
-Il suffira maintenant de lancer webpack sans indiquer les fichiers source ni le chemin du bundle à construire :
+Il suffira maintenant de lancer webpack sans indiquer les chemins des fichiers source et du bundle à construire :
 ```sh
 ./node_modules/.bin/webpack --mode development
 ```
@@ -142,16 +142,19 @@ On pourrait aussi utiliser à cet effet le serveur de développement webpack-dev
   "server": "webpack-dev-server --open --hot --inline"
 ```
 qu'on lancera de la même manière que précédemment, soit :
+```sh
 npm run server
+```
 
-NB : sous linux, si la recompilation ne se lance plus à la modif/sauvegarde, c'est peut être que la limite de watchers de inotify a été dépassée (8192 sous un ubuntu 16.04, d'après `cat /proc/sys/fs/inotify/max_user_watches`). On pourra l'augmenter par exemple en faisant :
+***
+**NB : **sous linux, si la recompilation ne se lance plus à la modif/sauvegarde, c'est peut être que la limite de watchers de inotify a été dépassée (8192 sous un ubuntu 16.04, d'après `cat /proc/sys/fs/inotify/max_user_watches`). On pourra l'augmenter par exemple en faisant :
 ```sh
 sudo sysctl fs.inotify.max_user_watches=524288
 puis
 sudo sysctl -p
 ```
 ou l'ajouter de manière permanente dans `/etc/sysctl.conf`
-
+***
 
 Le fichier `package.json` ressemble à ceci normalement à cette étape :
 
