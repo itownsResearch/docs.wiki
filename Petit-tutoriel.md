@@ -1,6 +1,6 @@
 Les prérequis minimums pour ce tutoriel sont : 
 * une certaine familiarité avec du JavaScript "moderne"
-* les outils typiquement liés [Node.js 8.x.x](https://nodejs.org/en/) et npm, [webpack](https://webpack.js.org/)
+* les outils qui lui sont typiquement liés : [Node.js 8.x.x](https://nodejs.org/en/) et npm, [webpack](https://webpack.js.org/)
 * Git
 
 Un point d'entrée possible mais limité peut se trouver [ici](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
@@ -10,7 +10,7 @@ La documentation **d'itowns** est disponible sur le [site du projet](http://www.
 
 Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
 ***  
-**<TL;DR>**
+**<TL;DR>J'ai vaguement parcouru les liens ci-dessus, je m'y connais un peu..**
 
 Créer rapidement la structure de base du projet, ajouter webpack comme dépendance, et installer le serveur de développement `http-server` : 
 ```sh
