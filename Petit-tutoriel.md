@@ -63,6 +63,8 @@ Outre les habituels fichiers `package.json` et `webpack.config.js`, caractérist
 * Un sous-dossier css contenant un fichier `style.css`
 * Un sous-dossier src pour le code JavaScript
 
+<img src="images/tuto/tuto_initial.png"/>
+
 Le fichier html contiendra un élément `div` pour la fenêtre de visualisation d'**itowns**, et une balise `<script>` pour le code JavaScript.
 
 ```html
@@ -87,10 +89,6 @@ body { margin: 0; overflow:hidden; height:100%}
 On va utiliser la version courante d'itowns en clonant la branche [master](https://github.com/iTowns/itowns.git) et en créant le module npm nous-même  (procédure décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks)).
 
 **Le tutoriel a été testé avec le commit [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
-
-Notre projet, à ce stade ressemble à ceci : 
-
-<img src="images/tuto/tuto_initial.png"/>
 
 ## Création du globe
 
