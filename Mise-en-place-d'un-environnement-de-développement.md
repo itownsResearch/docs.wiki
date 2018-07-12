@@ -1,5 +1,3 @@
-Un code illustrant ce tutoriel est disponible [ici](https://github.com/itownsResearch/simplest_webpack_example)
-
 ## Javascript
 
 Version utilisée >= ECMAScript 2015
