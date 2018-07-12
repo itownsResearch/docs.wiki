@@ -43,7 +43,7 @@ module.exports = {
     },
 };
 ```
-Ainsi on pourra autobuilder le projet en se mettant à la racine et en lançant : 
+Ainsi on pourra autobuilder (cad recompiler le bundle à chaque fois qu'on sauvegarde une modification) le projet en se mettant à la racine et en lançant : 
 ```sh
 ~/code/tuto$ npm run autobuild
 ```
@@ -328,12 +328,11 @@ Créer un sous-répertoire `GUI` dans `src`, puis y copier le fichier  `GuiTools
 
 Le code repose sur l'utilisation de la librairie `dat.gui`, et présume du fait que l'objet `dat.gui` soit disponible globalement (ainsi que itowns d'ailleurs).
 
-On va fonctionner différemment, en ajoutant la dépendance à la librairie avec npm :
+On va fonctionner différemment des exemples du dépôt GitHub de **itowns** qui mettent dans le fichier html une référence vers la librairie : on va plutôt ajouter la dépendance avec npm et on l'importera comme un module. 
 ```sh
 imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto$ npm install --save dat.gui
 ```
-
-Puis,en l'important explicitement au début du fichier `GuiTools.js`. On aura également besoin d'importer itowns.
+Puis, on l'importe explicitement au début du fichier `GuiTools.js`. On aura également besoin d'importer itowns.
 
 On exportera `GuiTools` à la fin pour pouvoir l'utiliser dans notre code principal :
 ```js
