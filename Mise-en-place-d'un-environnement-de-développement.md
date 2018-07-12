@@ -33,7 +33,32 @@ Le fichier `package.json` aura été modifié en conséquence
     -   `npm install three@0.89.0 --save`
     -   `npm install three.meshline --save`
 
-Idem, le fichier `package.json` sera modifié.
+Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à : 
+```sh
+{
+  "name": "monproj",
+  "version": "1.0.0",
+  "description": "mon projet itowns avec webpack",
+  "main": "src/main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+  },
+  "author": "imran",
+  "license": "ISC",
+  "devDependencies": {
+    "webpack": "^4.15.1",
+    "webpack-cli": "^3.0.8",
+    "webpack-dev-server": "^3.1.4"
+  },
+  "dependencies": {
+    "itowns": "^itowns-2.3.0",
+    "proj4": "^2.4.4",
+    "three": "^0.89.0",
+    "three.meshline": "^1.0.3"
+  }
+}
+
+```
 Toutes les dépendances installées par `npm install` sont téléchargées dans `myproj/node_modules`
 
 ## Structure du projet
