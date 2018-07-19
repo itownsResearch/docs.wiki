@@ -14,6 +14,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
 * Mise en place des outils et de la structure du projet  
   * [Manuellement](#manual)
   * [En utilisant un script](#quickstart)
+  * [Ajouter itowns et ses dépendances](#itowns_deps)
 * Pour débuter...
   * Créer le Globe
   * Ajouter un fond de carte
@@ -21,11 +22,11 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * Ajouter une couche rasterisée à partir d'un GeoJSON
 * Un peu plus compliqué
   * Une petite interface
-  * Ajouter une couchevectorielle à partir d'un GeoJSON
+  * Ajouter une couche vectorielle à partir d'un GeoJSON
   * Faire du picking
 ***
 
-<a id="#manual"/>
+<a id="manual"/>
 
 ## Manuellement
 
@@ -70,10 +71,31 @@ Et dans un autre terminal, toujours à la base du projet, on lancera le serveur 
 ```
 Dans le navigateur web le projet est alors généralement accessible à l'adresse `http://localhost:8080`.
 
-<a id="#quickstart"/>
+<a id="quickstart"/>
 
 ## En utilisant un script
-Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project).
+Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project). Elle aboutira à un squelette de projet plus conséquent avec un certain nombre de fichiers déjà crées, qu'on modifiera pour suivre ce tutoriel.
+
+<a id="itowns_deps"/>
+
+## Ajouter itowns et ses dépendances
+**Ce tutoriel, au moment de son écriture, a été testé avec la version d'itowns correspondant au commit suivant : [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
+
+Plutôt qu'utiliser la version **d'itowns** déployée sur les dépôts npm, on va cloner la branche master de la version courante du [dépôt GitHub](https://github.com/iTowns/itowns.git) et créer nous-même le module à importer : la procédure est décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks).
+
+Si on a utilisé le script "quickstart" pour créer la structure du projet, itowns est déjà cloné dans un répertoire itowns : 
+```
+tuto
+ └─ master # mon code
+ └─ itowns # a clone of the master branch of the ITOWNS repository
+```
+
+et pour installer itowns depuis ce clone local, il suffira de lancer, à partir de master:
+```sh
+imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install file:../itowns
+```
+
+
 
 ## Structure de base
 
@@ -106,9 +128,6 @@ body { margin: 0; overflow:hidden; height:100%}
 #viewerDiv {margin : auto auto; width: 100%; height: 100%; padding: 0;}
 ```
 ## Création du globe
-Plutôt qu'utiliser la version **d'itowns** déployée sur les dépôts npm, on va cloner la branche master de la version courante du [dépôt GitHub](https://github.com/iTowns/itowns.git) et créer nous-même le module à importer : la procédure est décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks).
-
-**Le tutoriel, au moment de son écriture, a été testé avec le commit [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
 
 Dans le fichier `src/main.js`, on va importer **itowns** comme un [module ES6](https://www.jvandemo.com/a-10-minute-primer-to-javascript-modules-module-formats-module-loaders-and-module-bundlers/), puis créer le globe.
 
