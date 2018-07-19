@@ -9,8 +9,25 @@ Le but de ce tutoriel, est de voir comment intégrer quelques sources de donnée
 La documentation **d'itowns** est disponible sur le [site du projet](http://www.itowns-project.org/).
 
 Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
-***  
-**<TL;DR> J'ai vaguement parcouru les liens ci-dessus, je m'y connais un peu..**
+
+***
+* Mise en place des outils et de la structure du projet  
+  * [Manuellement](#manual)
+  * [En utilisant un script](#quickstart)
+* Pour débuter...
+  * Créer le Globe
+  * Ajouter un fond de carte
+  * Ajouter un flux WFS
+  * Ajouter une couche rasterisée à partir d'un GeoJSON
+* Un peu plus compliqué
+  * Une petite interface
+  * Ajouter une couchevectorielle à partir d'un GeoJSON
+  * Faire du picking
+***
+
+<a id="#manual"/>
+
+## Manuellement
 
 Créer rapidement la structure de base du projet, ajouter webpack comme dépendance, et installer le serveur de développement `http-server` : 
 ```sh
@@ -53,8 +70,9 @@ Et dans un autre terminal, toujours à la base du projet, on lancera le serveur 
 ```
 Dans le navigateur web le projet est alors généralement accessible à l'adresse `http://localhost:8080`.
 
-**</TL;DR>**
-*** 
+<a id="#quickstart"/>
+## En utilisant un script
+Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project).
 
 ## Structure de base
 
