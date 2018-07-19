@@ -262,7 +262,7 @@ En "recompilant", puis en zoomant suffisamment, on a :
 
 <a id="async"/>
 
-### Code asynchrone
+## Code asynchrone
 Ajouter un layer se fait de manière asynchrone : `globeView.addLayer` renvoie en fait une [`Promise`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Utiliser_les_promesses), et il n'y a pas de garantie sur l'ordre d'exécution des instructions.
 
 On va organiser le code pour indiquer le fait que  globe soit initialisé et les données chargées.
