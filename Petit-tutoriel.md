@@ -16,21 +16,21 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [En utilisant un script](#quickstart)
   * [Ajouter itowns et ses dépendances](#itowns_deps)
 * Pour débuter...
-  * Créer le Globe
-  * Ajouter un fond de carte
-  * Ajouter un flux WFS
-  * Ajouter une couche rasterisée à partir d'un GeoJSON
-* Un peu plus compliqué
-  * Une petite interface
-  * Ajouter une couche vectorielle à partir d'un GeoJSON
-  * Faire du picking
+  * [Créer le Globe](#globe)
+  * [Ajouter un fond de carte](#fond_carte)
+  * [Ajouter un flux WFS](#wfs)
+  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
+* Un peu plus avancé
+  * [Une petite interface](#interface)
+  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector)
+  * [Faire du picking](#picking)
 ***
 
 <a id="manual"/>
 
 ## Manuellement
 
-Créer rapidement la structure de base du projet, ajouter webpack comme dépendance, et installer le serveur de développement `http-server` : 
+Créer la structure de base du projet, ajouter webpack comme dépendance, et installer le serveur de développement `http-server` : 
 ```sh
 mkdir tuto
 cd tuto
@@ -95,9 +95,9 @@ et pour installer itowns depuis ce clone local, il suffira de lancer, à partir 
 imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install file:../itowns
 ```
 
+<a id="globe"/>
 
-
-## Structure de base
+## Création du globe
 
 Outre les habituels fichiers `package.json` et `webpack.config.js`, caractéristiques d'un développement node/npm/webpack , le projet est structuré de manière classique : 
 * Un fichier `index.html` à la racine
@@ -127,7 +127,6 @@ html {height: 100%}
 body { margin: 0; overflow:hidden; height:100%}
 #viewerDiv {margin : auto auto; width: 100%; height: 100%; padding: 0;}
 ```
-## Création du globe
 
 Dans le fichier `src/main.js`, on va importer **itowns** comme un [module ES6](https://www.jvandemo.com/a-10-minute-primer-to-javascript-modules-module-formats-module-loaders-and-module-bundlers/), puis créer le globe.
 
@@ -146,6 +145,8 @@ let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
 En compilant le bundle, et en visionnant le résultat en local, on aura dans notre navigateur un globe, assez vide : 
 
 <img src="images/tuto/globe_vide.png" width=500 />
+
+<a id="fond_carte"/>
 
 ## Ajout d'un fond de carte sur le globe
 
@@ -193,6 +194,8 @@ globeView.addLayer(DARK) ;
 Et on a en "recompilant" : 
 
 <img src="images/tuto/globe_black.png" width=500 />
+
+<a id="wfs"/>
 
 ## Ajout d'un flux WFS
 On va maintenant ajouter des bâtiments de la BDTopo, toujours en utilisant la méthode `addLayer`.
@@ -303,6 +306,7 @@ main.js:22 --bati done
 main.js:27 globe initialized
 main.js:29 layers loaded!
 ```
+<a id="json_raster"/>
 
 ## Ajout d'une couche rasterisée à partir d'un fichier GeoJson
 
@@ -358,6 +362,8 @@ let layersLoaded = async function loadLayers() {
 }();
 /* ... */
 ```
+<a id="interface"/>
+
 ## Petite interface pour gérer l'affichage des layers
 
 On se basera sur le code disponible dans les exemples de **itowns**, en le modifiant, légèrement.
@@ -519,6 +525,8 @@ Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l
 
 <img src="images/tuto/menu.png" width=800 />
 
+<a id="json_vector"/>
+
 ## Ajout d'une couche vectorielle à partir d'un fichier GeoJson
 
 Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche géométrique directement à partir du fichier GeoJson. On va donc créer une petite fonction utilitaire pour le faire.
@@ -595,6 +603,8 @@ let layersLoaded = async function loadLayers() {
 On obtient :
 
 <img src="images/tuto/bati_simul.png" width=800 />
+
+<a id="picking"/>
 
 ## Picking
 
