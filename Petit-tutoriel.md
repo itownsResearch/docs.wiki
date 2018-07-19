@@ -71,6 +71,7 @@ Et dans un autre terminal, toujours à la base du projet, on lancera le serveur 
 Dans le navigateur web le projet est alors généralement accessible à l'adresse `http://localhost:8080`.
 
 <a id="#quickstart"/>
+
 ## En utilisant un script
 Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project).
 
