@@ -19,8 +19,9 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Créer le Globe](#globe)
   * [Ajouter un fond de carte](#fond_carte)
   * [Ajouter un flux WFS](#wfs)
-  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
 * Un peu plus avancé
+  * [Gérer du code asynchrone pour le chargement des couches](#async)
+  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
   * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector)
   * [Faire du picking](#picking)
@@ -258,6 +259,8 @@ globeView.addLayer(bati);
 En "recompilant", puis en zoomant suffisamment, on a : 
 
 <img src="images/tuto/bati_wfs.png" width=500 />
+
+<a id="async"/>
 
 ### Code asynchrone
 Ajouter un layer se fait de manière asynchrone : `globeView.addLayer` renvoie en fait une [`Promise`](https://developer.mozilla.org/fr/docs/Web/JavaScript/Guide/Utiliser_les_promesses), et il n'y a pas de garantie sur l'ordre d'exécution des instructions.
