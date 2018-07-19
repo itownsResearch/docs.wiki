@@ -27,6 +27,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Faire du picking](#picking)
 ***
 
+# Mise en place des outils et de la structure du projet  
 <a id="manual"/>
 
 ## Manuellement
@@ -95,7 +96,8 @@ et pour installer itowns depuis ce clone local, il suffira de lancer, à partir 
 ```sh
 imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install file:../itowns
 ```
-
+***
+# Pour débuter
 <a id="globe"/>
 
 ## Création du globe
@@ -260,6 +262,8 @@ En "recompilant", puis en zoomant suffisamment, on a :
 
 <img src="images/tuto/bati_wfs.png" width=500 />
 
+***
+# Un peu plus avancé 
 <a id="async"/>
 
 ## Code asynchrone
