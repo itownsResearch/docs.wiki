@@ -103,11 +103,11 @@ module.exports = {
     },
 };
 ```
-Il suffira maintenant de lancer webpack sans indiquer les chemins des fichiers source et du bundle à construire :
+Il suffira maintenant de lancer webpack sans indiquer les chemins des fichiers source et du bundle :
 ```sh
 ./node_modules/.bin/webpack --mode development
 ```
-C'est mieux mais encore fastidieux. On peut encore automatiser le processus en utilisant npm. On va modifier package.json, en ajoutant (ou en créant) dans une partie script :
+C'est mieux mais encore fastidieux. On peut encore automatiser le processus en utilisant un script npm en ajoutant (ou en créant) dans une partie `scripts` de package.json :  
 
 ```js
   "scripts": {
@@ -116,7 +116,7 @@ C'est mieux mais encore fastidieux. On peut encore automatiser le processus en u
     "autobuild": "webpack --mode development --progress --watch"
   },
 ```
-Maintenant on pourra construire le bundle via :
+Maintenant on pourra "compiler" le bundle via :
 ```sh
 npm run build
 ```
@@ -124,9 +124,9 @@ ou
 ```sh
 npm run autobuild
 ```
-La seule différence entre ces deux scripts (qu'on aurait pu appeler comme on veut..) est l'option `--watch` qui permet que le bundle se reconstruise automatiquement à chaque fois qu'on modifie et sauvegarde le code.
+La seule différence entre ces deux scripts (qu'on aurait pu appeler comme on veut..) est l'option `--watch` qui provoque la recompilation du bundle à chaque fois qu'on modifie et sauvegarde le code, ce qui est fort pratique.
 
-Une fois qu'on a le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet. Par exemple, si on a installé http-server on le lance à la base du projet : 
+Une fois le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet. Par exemple, si on a installé http-server on le lance à la base du projet : 
 ```sh
 user@machine:~/code/js/monproj$ http-server 
 Starting up http-server, serving ./
