@@ -1,5 +1,5 @@
 Les prérequis minimums pour ce tutoriel sont : 
-* une certaine familiarité avec du JavaScript "moderne"
+* une certaine familiarité avec du JavaScript "moderne" [(ES2015+)](https://en.wikipedia.org/wiki/ECMAScript)
 * les outils qui lui sont typiquement liés : [Node.js 8.x.x](https://nodejs.org/en/) et npm, [webpack](https://webpack.js.org/)
 * Git
 
