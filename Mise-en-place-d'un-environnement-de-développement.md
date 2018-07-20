@@ -91,7 +91,7 @@ On peut construire le bundle en invoquant directement *webpack*, par exemple com
 ```sh
 ./node_modules/.bin/webpack --mode development src/main.js --output dist/bundle.js
 ```
-Mais c'est vite fastidieux, et on peut l'automatiser en créant un fichier de configuration nommé `webpack.config.js` à la base du projet qui contiendra :
+Mais c'est vite fastidieux, et on peut l'automatiser en créant un fichier de configuration nommé `webpack.config.js` à la base du projet pour indiquer les chemins du fichier en entrée et du bundle à construire :
 ```js
 const path = require('path');
 
