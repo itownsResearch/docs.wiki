@@ -96,6 +96,14 @@ et pour installer itowns depuis ce clone local, il suffira de lancer, à partir 
 ```sh
 imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install file:../itowns
 ```
+
+Ne pas oublier d'installer les dépendances d'itowns également : 
+```sh
+npm install proj4 --save
+npm install three@0.89.0 --save
+npm install three.meshline --save
+```
+
 ***
 # Pour débuter
 <a id="globe"/>
