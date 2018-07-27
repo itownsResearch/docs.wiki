@@ -18,7 +18,7 @@ pour télécharger la version la plus récente déployée du package, on va plut
 ```sh
 git clone https://github.com/iTowns/itowns.git
 cd itowns
-npm install
+npm install && npm run prepublishOnly
 npm pack
 ```
 ce qui aura pour effet de créer une archive (tarball en .tgz) avec un nom comme `itowns-2.3.0.tgz`
