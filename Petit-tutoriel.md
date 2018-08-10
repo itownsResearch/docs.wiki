@@ -25,6 +25,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector)
   * [Faire du picking](#picking)
+  * [Utiliser un  shader comme material](#shader)
 ***
 
 # Mise en place des outils et de la structure du projet  
@@ -548,7 +549,7 @@ Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche gé
 
 On commencera par ajouter ce [fichier](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/simuls_sample.json) geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
 
-Ensuite, dans ans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
+Ensuite, dans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
 
 On va écrire une fonction prenant en paramètres le chemin du GeoJson, l'id de la couche qu'on souhaite créer, et le globeView, et qui va renvoyer un layer géométrique contenant les features du GeoJson.
 ```js
@@ -809,6 +810,74 @@ Ce qui permet de récupérer les informations de la couche raster..
 ... et de la couche géométrique
 
 <img src="images/tuto/geom_picking.png" width=800 />
+
+<a id="manual"/>
+
+## Utiliser un shader
+
+Afin de voir comment intégrer un shader, nous allons ajouter un objet 3d à la scène, et "l'habiller" avec un shader.
+On commence par ajouter dans `src/utils`  un fichier `src/utils/CreateMesh.js`, dans lequel nous allons créer une fonction `addMeshToScene` qui ajoutera un mesh directement à la scene du GlobeView : 
+
+```js
+function addMeshToScene(globeView) {
+    let position = new THREE.Vector3(4203699.112252481, 180828.76359087773, 4777410.692429126);
+    let mesh = generateMesh(position);
+    globeView.scene.add(mesh);
+    globeView.myObj = mesh;
+}
+```
+
+Cette fonction délègue la création du mesh à une sous-fonction `createMesh` qui pour l'instant va créer un objet cylindrique simple, avec un `material` basique : 
+
+```js
+function generateMesh(position) {
+    let geom = new THREE.CylinderBufferGeometry(50, 20, 3, 8);
+    let risimat = new THREE.MeshBasicMaterial({ color: 0xff2142 });
+    let mesh = new THREE.Mesh(geom, risimat);
+
+    mesh.position.copy(position);
+    mesh.lookAt(new THREE.Vector3(0, 0, 0));
+    mesh.rotateX(Math.PI / 2);
+
+    // // update coordinate of the mesh
+    mesh.updateMatrixWorld();
+    return mesh;
+}
+```
+
+On exporte `addMeshToScene` et on l'importe dans le `main.js`, puis on l'appelle après le chargement des couches, ce qui donne  : 
+
+```js
+import * as itowns from 'itowns';
+/** .. **/
+import { addMeshToScene } from './utils/CreateMesh'
+/*
+...
+...
+...
+*/
+
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+        console.log('adding layers to menu!');
+        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
+        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        addMeshToScene(globeView);
+        console.log('menu completed');
+        window.addEventListener('mousemove', pickingRaster, false);
+        window.addEventListener('mousemove', pickingGeomLayer, false);
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
+```
+
+Ce qui donne quelque chose comme : 
+
+<img src="images/tuto/basic_mesh.png" width=800 />
+
 
 That's all folks !
 
