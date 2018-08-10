@@ -26,6 +26,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector)
   * [Faire du picking](#picking)
   * [Utiliser un  shader comme material](#shader)
+
 ***
 
 # Mise en place des outils et de la structure du projet  
@@ -811,7 +812,7 @@ Ce qui permet de récupérer les informations de la couche raster..
 
 <img src="images/tuto/geom_picking.png" width=800 />
 
-<a id="manual"/>
+<a id="shader"/>
 
 ## Utiliser un shader
 
