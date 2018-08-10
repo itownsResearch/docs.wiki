@@ -879,6 +879,33 @@ Ce qui donne quelque chose comme :
 
 <img src="images/tuto/basic_mesh.png" width=800 />
 
+Puis, nous allons créer une fonction `createMaterial(vShader, fShader)` qui va prendre en entrée un vertex shader ainsi qu'un fragment shader, et qui renverra un `THREE.ShaderMaterial` qu'on utilisera comme material de notre mesh : 
+
+```js
+function createMaterial(vShader, fShader) {
+    const vertShader = vShader;
+    const fragShader = fShader;
+
+    let uniforms = {
+    /* .. */
+    };
+
+    uniforms.resolution.value.x = window.innerWidth;
+    uniforms.resolution.value.y = window.innerHeight;
+
+    let meshMaterial = new THREE.ShaderMaterial({
+        uniforms: uniforms,
+        vertexShader: vertShader,
+        fragmentShader: fragShader,
+        transparent: true,
+        opacity: 0.7,
+        side: THREE.DoubleSide
+    });
+
+    return meshMaterial;
+}
+```
+
 
 That's all folks !
 
