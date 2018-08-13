@@ -992,7 +992,7 @@ function animate(){
         time = 0.1;//-Math.PI/2;
     }
     globeView.notifyChange(true);
-    requestAnimationFrame(animateShaders);
+    requestAnimationFrame(animate);
 };
 ```
 
@@ -1010,7 +1010,7 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
         console.log('menu completed');
         window.addEventListener('mousemove', pickingRaster, false);
         window.addEventListener('mousemove', pickingGeomLayer, false);
-        animateShaders();
+        animate();
     } else {
         console.error('something bad happened during layers loading..');
     }
