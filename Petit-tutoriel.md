@@ -879,15 +879,13 @@ Ce qui donne quelque chose comme :
 
 <img src="images/tuto/basic_mesh.png" width=800 />
 
-Puis, nous allons créer une fonction `createMaterial(vShader, fShader)` qui va prendre en entrée un vertex shader ainsi qu'un fragment shader, et qui renverra un `THREE.ShaderMaterial` qu'on utilisera comme material de notre mesh : 
+Puis, nous allons créer une fonction `createMaterial(vShader, fShader)` qui va prendre en entrée un vertex shader ainsi qu'un fragment shader, et qui renverra un `THREE.ShaderMaterial` qu'on utilisera comme material de notre mesh. Pour que l'exemple reste simple, on va fixer les variables  de types `uniforms` que l'on passe aux shaders :
 
 ```js
 function createMaterial(vShader, fShader) {
-    const vertShader = vShader;
-    const fragShader = fShader;
-
     let uniforms = {
-    /* .. */
+        time: {type: 'f', value: 0.2},
+        resolution: {type: "v2", value: new THREE.Vector2()},
     };
 
     uniforms.resolution.value.x = window.innerWidth;
@@ -895,15 +893,128 @@ function createMaterial(vShader, fShader) {
 
     let meshMaterial = new THREE.ShaderMaterial({
         uniforms: uniforms,
-        vertexShader: vertShader,
-        fragmentShader: fragShader,
+        vertexShader: vShader,
+        fragmentShader: fShader,
         transparent: true,
         opacity: 0.7,
         side: THREE.DoubleSide
     });
-
     return meshMaterial;
 }
+```
+
+Dans le code des shaders, on aura besoin d'utiliser un logarithmic depth buffer, ce qui se fait en ajoutant des `#include` dans le corps du code des shaders, comme ci-après.
+
+On va passer les shaders sous forme de chaînes de caractères. Un vertex shader très simple, qui ne faite que renvoyer la position :
+```js
+const vertexShader = `
+#include <logdepthbuf_pars_vertex>
+uniform float time;
+varying vec4 modelpos;
+
+void main(){
+    modelpos =  vec4(position, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    #include <logdepthbuf_vertex>
+}
+`;
+```
+et un fragment shader (pris sur internet...) :
+```js
+const fragmentShader = `
+#include <logdepthbuf_pars_fragment>
+uniform float time;
+uniform vec2 resolution;
+varying vec4 modelpos;
+
+#define PI 3.14159
+#define TWO_PI (PI*2.0)
+#define N 68.5
+
+void main(){
+    #include <logdepthbuf_fragment>
+    vec2 center = (modelpos.xy);
+    center.x=-10.12*sin(time);
+    center.y=-10.12*cos(time);
+    vec2 v = (modelpos.xy) / min(resolution.y,resolution.x) * 45.0;
+    v.x=v.x-10.0;
+    v.y=v.y-200.0;
+    float col = 0.0;
+
+    for(float i = 0.0; i < N; i++){
+        float a = i * (TWO_PI/N) * 61.95;
+        col += cos(TWO_PI*(v.y * cos(a) + v.x * sin(a) + sin(time*0.004)*100.0 ));
+    }
+
+    col /= 5.0;
+    gl_FragColor = vec4(col*1.0, -col*1.0,-col*4.0, 1.0);    
+}
+`;
+```
+
+On change le material du mesh dans `generateMesh` par celui qui utilise les shaders :
+```js
+let shadMat = createMaterial(vertexShader, fragmentShader);
+
+function generateMesh(position) {
+    let geom = new THREE.CylinderBufferGeometry(50, 20, 3, 8);
+    // let risimat = new THREE.MeshBasicMaterial({ color: 0xff2142 });
+    let mesh = new THREE.Mesh(geom, shadMat);
+
+    mesh.position.copy(position);
+    mesh.lookAt(new THREE.Vector3(0, 0, 0));
+    mesh.rotateX(Math.PI / 2);
+
+    // // update coordinate of the mesh
+    mesh.updateMatrixWorld();
+    return mesh;
+}
+```
+
+Ce qui donne : 
+
+<img src="images/tuto/shadmat.png" width=800 />
+
+
+On pourra animer la "texture" en modifiant la valeur de la variable time passée au shader (on joue aussi sur la rotation du mesh dans cet exemple..)  en créant dans le `main.js` une fonction qui va utiliser la méthode [requestAnimationFrame](https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame).
+
+Cette méthode permettant d'appeler la fonction qu'on lui a passée en paramètres à chaque rafraîchissement d'écran :
+
+```js
+function animate(){
+    let cyl = globeView.myObj;
+    cyl.rotation.z = Math.sin(time) * 2.0;
+    cyl.material.uniforms.time.value = time;
+    cyl.updateMatrixWorld();
+
+    time += 0.01;
+    if (time > 2*Math.PI){
+        time = 0.1;//-Math.PI/2;
+    }
+    globeView.notifyChange(true);
+    requestAnimationFrame(animateShaders);
+};
+```
+
+On appelle ensuite cette fonction dans le corps de notre programme, une fois les couches et le mesh chargés : 
+```js
+let time = 0;
+globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
+    console.log('globe initialized');
+    if (await layersLoaded) {
+        console.log('layers loaded!');
+        console.log('adding layers to menu!');
+        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
+        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        addMeshToScene(globeView);
+        console.log('menu completed');
+        window.addEventListener('mousemove', pickingRaster, false);
+        window.addEventListener('mousemove', pickingGeomLayer, false);
+        animateShaders();
+    } else {
+        console.error('something bad happened during layers loading..');
+    }
+});
 ```
 
 
