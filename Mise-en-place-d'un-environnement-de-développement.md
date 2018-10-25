@@ -26,10 +26,11 @@ L'option `--save-dev` indique que la dépendance ne sert qu'au développement et
 Le fichier `package.json` aura été modifié en conséquence
 
 -   On ajoute **itowns** comme dépendance : `npm install itowns --save`
--   En l'état actuel (> 2.3.0), un certain nombre de dépendances doivent être installées : 
+-   En l'état actuel (>= 2.3.0), un certain nombre de dépendances doivent être installées : 
     -   `npm install proj4 --save`
-    -   `npm install three@0.89.0 --save`
+    -   `npm install three@0.89.0 --save` (**@0.97 pour itowns 2.4.0**)
     -   `npm install three.meshline --save`
+    -   `npm install earcut --save` (**itowns 2.4.0**)
 
 Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à : 
 ```sh
