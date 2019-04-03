@@ -26,13 +26,18 @@ L'option `--save-dev` indique que la dépendance ne sert qu'au développement et
 Le fichier `package.json` aura été modifié en conséquence
 
 -   On ajoute **itowns** comme dépendance : `npm install itowns --save`
--   En l'état actuel (>= 2.3.0), un certain nombre de dépendances doivent être installées : 
-    -   `npm install proj4 --save`
-    -   `npm install three@0.89.0 --save` (**@0.97 pour itowns 2.4.0**)
-    -   `npm install three.meshline --save`
-    -   `npm install earcut --save` (**itowns 2.4.0**)
+-   Un certain nombre de dépendances doivent être installées, la version requise est précisée par npm lorsqu'on installe **itowns** par un message comme : 
+```sh
+itowns@2.9.0 requires a peer of three@^0.102.1 but none is installed. You must install peer dependencies yourself.
+```
 
-Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à : 
+- On les installe donc de la même manière que précédemment : 
+    -   `npm install three@0.102.1 --save`
+    -   ~`npm install proj4 --save`~
+    -   ~`npm install three.meshline --save`~
+    -   ~`npm install earcut --save` (**itowns 2.4.0**)~
+
+Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à ceci (les numéros de verions sont seulement indicatifs) : 
 ```sh
 {
   "name": "monproj",
@@ -45,15 +50,13 @@ Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à :
   "author": "imran",
   "license": "ISC",
   "devDependencies": {
-    "webpack": "^4.15.1",
-    "webpack-cli": "^3.0.8",
-    "webpack-dev-server": "^3.1.4"
+    "webpack": "^4.29.6",
+    "webpack-cli": "^3.3.0",
+    "webpack-dev-server": "^3.2.1"
   },
   "dependencies": {
-    "itowns": "^itowns-2.3.0",
-    "proj4": "^2.4.4",
-    "three": "^0.89.0",
-    "three.meshline": "^1.0.3"
+    "itowns": "^itowns-2.9.0",
+    "three": "^0.102.1",
   }
 }
 
