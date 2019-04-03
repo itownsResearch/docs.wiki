@@ -6,8 +6,7 @@ Version utilisée >= ECMAScript 2015
 * **Node.js**: plateforme JavaScript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 10.x.x LTS](https://nodejs.org/)
 * **npm**: gestionnaire de paquets JavaScript. À la fois dépôt de librairies JavaScript et gestionnaire de dépendances (sorte de Maven pour JavaScript)
 * **webpack**: Permet de créer un "bundle" JavaScript à partir d'un code organisé en modules : fichier unique qui contiendra tout le code des dépendances et chargé par le navigateur. Il y a donc une phase de build pour le créer. Version 4.x.x utilisée au moment de l'écriture
-* **webpack-dev-server**: serveur web de développement qui permet de recharger automatiquement le code dans le navigateur lorsqu'il est modifié<br>
-Alternative : **http-server**
+* **http-server**: serveur web de développement
 
 ## Création d'un projet
 
@@ -18,8 +17,7 @@ Alternative : **http-server**
 
 -   ajouter les outils utiles au développement 
     -   *webpack* comme dépendance de développement : `npm install webpack --save-dev` puis `npm install webpack-cli --save-dev`
-    -   même chose pour *webpack-dev-server* : `npm install webpack-dev-server --save-dev`
-    -   alternativement, on peut installer *http-server* de manière globale : `sudo npm install http-server -g` sur une distribution Linux utilisant `sudo`
+    -   on peut installer *http-server* de manière globale (flag -g) : `sudo npm install http-server -g` sur une distribution Linux utilisant `sudo`
 
 L'option `--save-dev` indique que la dépendance ne sert qu'au développement et ne sera pas bundlé dans le fichier qu'on obtiendra en fin de "compilation"..
 
@@ -51,8 +49,7 @@ Idem, le fichier `package.json` sera modifié, et à ce stade ressemble à ceci 
   "license": "ISC",
   "devDependencies": {
     "webpack": "^4.29.6",
-    "webpack-cli": "^3.3.0",
-    "webpack-dev-server": "^3.2.1"
+    "webpack-cli": "^3.3.0"
   },
   "dependencies": {
     "itowns": "^itowns-2.9.0",
@@ -130,7 +127,7 @@ npm run autobuild
 ```
 La seule différence entre ces deux scripts (qu'on aurait pu appeler comme on veut..) est l'option `--watch` qui provoque la recompilation du bundle à chaque fois qu'on modifie et sauvegarde le code, ce qui est fort pratique.
 
-Une fois le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet. Par exemple, si on a installé http-server on le lance à la base du projet : 
+Une fois le bundle construit, on observe le résultat dans un navigateur en ayant un petit serveur web qui sert le contenu de notre projet. On le lance à la base du projet : 
 ```sh
 user@machine:~/code/js/monproj$ http-server 
 Starting up http-server, serving ./
@@ -139,17 +136,9 @@ Available on:
   http://172.16.2.170:8080
 Hit CTRL-C to stop the server
 ```
-On pourrait aussi utiliser à cet effet le serveur de développement webpack-dev-server qui permet de recharger le code en live dans le navigateur à chaque modification (ça buggue quand même parfois, et il faut forcer le rechargement...). On ajoute dans package.json, toujours dans la partie scripts :
-```js
-  "server": "webpack-dev-server --open --hot --inline"
-```
-qu'on lancera de la même manière que précédemment, soit :
-```sh
-npm run server
-```
 
 ***
-**NB :** sous linux, si la recompilation ne se lance plus à la modif/sauvegarde, c'est peut être que la limite de watchers de inotify a été dépassée (8192 sous un ubuntu 16.04, d'après `cat /proc/sys/fs/inotify/max_user_watches`). On pourra l'augmenter par exemple en faisant :
+**NB :** sous linux, si la recompilation (via le script autobuild) ne se lance plus à la modif/sauvegarde, c'est peut être que la limite de watchers de inotify a été dépassée (8192 sous un ubuntu 16.04, d'après `cat /proc/sys/fs/inotify/max_user_watches`). On pourra l'augmenter par exemple en faisant :
 ```sh
 sudo sysctl fs.inotify.max_user_watches=524288
 puis
@@ -174,15 +163,12 @@ Le fichier `package.json` ressemble à ceci normalement à cette étape :
   "author": "imran",
   "license": "ISC",
   "devDependencies": {
-    "webpack": "^4.15.1",
-    "webpack-cli": "^3.0.8",
-    "webpack-dev-server": "^3.1.4"
+    "webpack": "^4.29.6",
+    "webpack-cli": "^3.3.0",
   },
   "dependencies": {
-    "itowns": "file:itowns-2.3.0.tgz",
-    "proj4": "^2.4.4",
-    "three": "^0.89.0",
-    "three.meshline": "^1.0.3"
+    "itowns": "^2.9.0",
+    "three": "^0.102.1",
   }
 }
 ```
