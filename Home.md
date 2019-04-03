@@ -1,9 +1,20 @@
-Welcome to the docs-misc wiki!
+## Getting Started
+iTowns is a modern JavaScript project, built with nodejs/webpack. 
 
-### Getting Started
-You can start with this [setup tutorial](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement) and then proceed to this basic itowns [tutorial](http://stereopolis.ign.fr/formationwebgl/itowns_tutorial/itowns_tutorial.html), or the ones below.
+For pointers on setting up a development environment, you can start [here](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement)
 
-### Tutorials
-**WIP**
+## Official Documentation
+[API](http://www.itowns-project.org/itowns/docs/#home)
 
-[Basic data loading, picking, ...](Petit-tutoriel)
+## Tutorials
+[Simple Globe](http://www.itowns-project.org/itowns/docs/#tutorials/Create-a-simple-globe)
+
+[Display a Geometry Layer](http://www.itowns-project.org/itowns/docs/#tutorials/Display-a-geometry-layer)
+
+[More comprehensive tutorial, basic data loading, picking, ... **(french)** ](Petit-tutoriel)
+
+## Examples
+[Official examples](http://www.itowns-project.org/itowns/examples/index.html)
+
+## Misc
+[Formation slides **(french)** ](https://docs.google.com/presentation/d/1plZbGhuJweW1TuBcQmZhkdnaSFGnSrc3MhViX_mc3So/edit#slide=id.g464de635b7_0_50)
