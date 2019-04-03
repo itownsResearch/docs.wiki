@@ -3,7 +3,7 @@
 Version utilisée >= ECMAScript 2015
 
 ## Outils
-* **Node.js**: plateforme JavaScript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 8.x.x LTS](https://nodejs.org/)
+* **Node.js**: plateforme JavaScript permettant de développer en dehors du navigateur (et accessoirement avoir npm).  [version 10.x.x LTS](https://nodejs.org/)
 * **npm**: gestionnaire de paquets JavaScript. À la fois dépôt de librairies JavaScript et gestionnaire de dépendances (sorte de Maven pour JavaScript)
 * **webpack**: Permet de créer un "bundle" JavaScript à partir d'un code organisé en modules : fichier unique qui contiendra tout le code des dépendances et chargé par le navigateur. Il y a donc une phase de build pour le créer. Version 4.x.x utilisée au moment de l'écriture
 * **webpack-dev-server**: serveur web de développement qui permet de recharger automatiquement le code dans le navigateur lorsqu'il est modifié<br>
