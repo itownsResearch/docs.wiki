@@ -21,7 +21,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Ajouter un flux WFS](#wfs)
 * Un peu plus avancé
   * [Gérer du code asynchrone pour le chargement des couches](#async)
-  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster) **[TODO]**
+  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
   * [Une petite interface](#interface) **[TODO]**
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
   * [Faire du picking](#picking) **[TODO]**
@@ -323,33 +323,50 @@ C'est un ensemble de multipolygones, représentant quelques parcelles.
 
 On va ajouter dans `src/layers`, un fichier `parcelles_raster.json` qui va permettre de le charger avec `globeView.addLayer` :
 ```js
-{
-    "type": "color",
-    "url": "./data/parcelles_sample.json",
-    "protocol": "rasterizer",
-    "id": "parcelles",
-    "name": "parcelles",
-    "transparent": true,
-    "zoom" : {
-        "min": 8,
-        "max": 14
-    },
-    "style": {
-        "fill": "red",
-        "fillOpacity": 0.8,
-        "stroke": "cyan",
-        "stroke-width": 50
-    }
+import * as itowns from 'itowns';
+import parcellesJson from '../../data/parcelles_sample'
+
+const getJsonSource = async function () {
+    let geojson = await itowns.GeoJsonParser.parse(parcellesJson, {
+        buildExtent: true,
+        crsIn: 'EPSG:4326',
+        crsOut: 'EPSG:4326',
+        mergeFeatures: true,
+        withNormal: false,
+        withAltitude: false,
+    });
+    const source =  new itowns.FileSource({ parsedData: geojson, projection: 'EPSG:4326' });
+    return source;
 }
+
+async function buildParcellesLayer () {
+    const parcellesLayer = new itowns.ColorLayer('parcelles', {
+        name: 'parcelles',
+        transparent: true,
+        zoom: {
+            min: 13,
+            max: 14
+        },
+        style: {
+            fill: "red",
+            fillOpacity: 0.8,
+            stroke: "cyan",
+        },
+        source: await getJsonSource(),
+    });
+    return parcellesLayer;
+}
+
+export default buildParcellesLayer;
 ```
-Le format est assez explicite, et ce qui permet de rasteriser la couche est l'attribut `protocol` mis à la valeur "rasterizer".
+c'est assez similaire à ce qu'on a fait précédemment, avec un layer de type `ColorLayer` dont la source est de type `FileSource`.
 
 On peut styliser à minima avec un attribut "style" correspondant à un sous-ensemble d'attributs de ce que l'on peut faire avec `<canvas>`.
 
-On l'importe, et on le passe à `addLayer` de manière tout à fait similaire à tout ce qui précède, dans le `main.js`, en changeant les coordonnées de départ pour centrer la vue sur les parcelles (du côté de Joinville-le-Pont) :
+On importela fonction pour créer le Layer dans le `main.js`, et on change les coordonnées de départ pour centrer la vue sur les parcelles (du côté de Joinville-le-Pont) :
 ```js
 /* ... */
-import parcelles_raster from './layers/parcelles_raster';
+import buildParcellesLayer from './layers/parcelles_raster';
 /* ... */
 
 let positionOnGlobe = { longitude: 2.46315, latitude: 48.819609, altitude: 5500 };
@@ -363,6 +380,7 @@ let layersLoaded = async function loadLayers() {
     const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--bati done');
     console.log('loading parcelles');
+    let parcelles_raster = await buildParcellesLayer();
     const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--parcelles done');
     return dark && batitopo && parcelles;
