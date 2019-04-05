@@ -1,6 +1,6 @@
 Les prérequis minimums pour ce tutoriel sont : 
 * une certaine familiarité avec du JavaScript "moderne" [(ES2015+)](https://en.wikipedia.org/wiki/ECMAScript)
-* les outils qui lui sont typiquement liés : [Node.js 8.x.x](https://nodejs.org/en/) et npm, [webpack](https://webpack.js.org/)
+* les outils qui lui sont typiquement liés : [Node.js 10.x.x](https://nodejs.org/en/) et npm, [webpack](https://webpack.js.org/)
 * Git
 
 Un point d'entrée possible mais limité peut se trouver [ici](https://github.com/itownsResearch/docs-misc/wiki/Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
@@ -8,12 +8,12 @@ Un point d'entrée possible mais limité peut se trouver [ici](https://github.co
 Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns**. Il ne fait aucunement figure d'autorité.
 La documentation **d'itowns** est disponible sur le [site du projet](http://www.itowns-project.org/).
 
-Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial).
+Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial). **[Pas encore mis à jour]**
 
 ***
 * Mise en place des outils et de la structure du projet  
   * [Manuellement](#manual)
-  * [En utilisant un script](#quickstart)
+  * ~[En utilisant un script](#quickstart)~ **[abandonner cette manière de faire ?]**
   * [Ajouter itowns et ses dépendances](#itowns_deps)
 * Pour débuter...
   * [Créer le Globe](#globe)
@@ -21,11 +21,11 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Ajouter un flux WFS](#wfs)
 * Un peu plus avancé
   * [Gérer du code asynchrone pour le chargement des couches](#async)
-  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
-  * [Une petite interface](#interface)
-  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector)
-  * [Faire du picking](#picking)
-  * [Utiliser un  shader comme material](#shader)
+  * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster) **[TODO]**
+  * [Une petite interface](#interface) **[TODO]**
+  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
+  * [Faire du picking](#picking) **[TODO]**
+  * [Utiliser un  shader comme material](#shader) **[TODO]**
 
 ***
 
@@ -77,33 +77,20 @@ Dans le navigateur web le projet est alors généralement accessible à l'adress
 
 <a id="quickstart"/>
 
-## En utilisant un script
-Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project). Elle aboutira à un squelette de projet plus conséquent avec un certain nombre de fichiers déjà crées, qu'on modifiera pour suivre ce tutoriel.
+## ~En utilisant un script~
+~Une autre manière de créer la structure de base du projet est décrite [ici](https://github.com/itownsResearch/itowns-quickstart/wiki/iTowns-Quickstart-project). Elle aboutira à un squelette de projet plus conséquent avec un certain nombre de fichiers déjà crées, qu'on modifiera pour suivre ce tutoriel.~
 
 <a id="itowns_deps"/>
 
 ## Ajouter itowns et ses dépendances
-**Ce tutoriel, au moment de son écriture, a été testé avec la version d'itowns correspondant au commit suivant : [0488dcc9ba2902d4903a061327579991653c7595](https://github.com/iTowns/itowns/commit/0488dcc9ba2902d4903a061327579991653c7595)**
+**Ce tutoriel, au moment de son écriture, a été testé avec la version d'itowns 2.9.0.**
 
-Plutôt qu'utiliser la version **d'itowns** déployée sur les dépôts npm, on va cloner la branche master de la version courante du [dépôt GitHub](https://github.com/iTowns/itowns.git) et créer nous-même le module à importer : la procédure est décrite [ici](https://github.com/itownsResearch/docs-misc/wiki/Tips-and-Tricks).
-
-Si on a utilisé le script "quickstart" pour créer la structure du projet, itowns est déjà cloné dans un répertoire itowns : 
-```
-tuto
- └─ master # mon code
- └─ itowns # a clone of the master branch of the ITOWNS repository
-```
-
-et pour installer itowns depuis ce clone local, il suffira de lancer, à partir de master:
 ```sh
-imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install file:../itowns
+imran@imran-RKXXXXXXXXXXXXXXX~/code/js/tuto/master$ npm install itowns
 ```
-
-Ne pas oublier d'installer les dépendances d'itowns également : 
+Puis  : 
 ```sh
-npm install proj4 --save
-npm install three@0.89.0 --save
-npm install three.meshline --save
+npm install three@0.102.1 --save
 ```
 
 ***
@@ -165,16 +152,14 @@ En compilant le bundle, et en visionnant le résultat en local, on aura dans not
 
 De manière générale, on ajoute un layer à la vue (le `globeView`), en utilisant la méthode `addLayer` de l'objet `GlobeView`, en lui passant un objet JavaScript décrivant ce layer.
 
-On va créer dans `src` un sous-répertoire `layers`, qui contiendra un tel fichier. Il permettra d'afficher un fond de carte stylisé d'OpenStreetMap. On appellera ce fichier `DARK.json` (c'est le même que celui qui est disponible dans les exemples du dépôt itowns [ici](https://raw.githubusercontent.com/iTowns/itowns/master/examples/layers/JSONLayers/DARK.json)) : 
+On va créer dans `src` un sous-répertoire `layers`, qui contiendra un tel fichier. Il permettra d'afficher un fond de carte stylisé d'OpenStreetMap. On appellera ce fichier `DARK.json` (c'est le même que celui qui est disponible dans les exemples du dépôt itowns [ici](https://raw.githubusercontent.com/iTowns/itowns/master/examples/layers/JSONLayers/dark.json)) : 
 ```js
 {
-    "type": "color",
-    "protocol": "xyz",
-	"networkOptions": { "crossOrigin" : "anonymous" },
     "id": "DARK",
-    "url": "http://a.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}.png",
-    "format": "image/png",
-    "options": {
+    "source": {
+	    "networkOptions": { "crossOrigin" : "anonymous" },
+        "format": "image/png",
+        "url": "http://a.basemaps.cartocdn.com/dark_all/${z}/${x}/${y}.png",
     	"attribution": {
     		"name":"CARTO",
     		"url": "https://carto.com/"
@@ -192,17 +177,22 @@ import variable from '/chemin/vers/fichier.json'
 /* ou plus simplement, sans l'extension : */
 import variable from '/chemin/vers/fichier' 
 ```
+On crée alors un Layer à partir de ce fichier json, en en faisant d'abord une source.
 
 Notre fichier `src/main.js` ressemble alors à : 
 ```js
 import * as itowns from 'itowns';
-import DARK from './layers/DARK'
+import darkJson from './layers/dark'
 
 let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
 let viewerDiv = document.getElementById('viewerDiv');
 
 let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
-globeView.addLayer(DARK) ;
+let darkSource = new itowns.TMSSource(darkJson.source);
+let darkLayer = new itowns.ColorLayer('DARK', {
+    source: darkSource,
+});
+globeView.addLayer(darkLayer);
 ```
 Et on a en "recompilant" : 
 
@@ -211,42 +201,34 @@ Et on a en "recompilant" :
 <a id="wfs"/>
 
 ## Ajout d'un flux WFS
-On va maintenant ajouter des bâtiments de la BDTopo, toujours en utilisant la méthode `addLayer`.
+On va maintenant ajouter des bâtiments de la BDTopo, toujours en utilisant la méthode `addLayer`, mais en utilisant maintenant une source de type WFS.
 
 Pour se faire, toujours dans `src/layers/` on va créer un fichier `bati.js`, dans lequel on va décrire la couche WFS (de manière similaire à ce qu'on peut voir dans les exemples d'**itowns**, comme [ici](https://github.com/iTowns/itowns/blob/master/examples/globe_wfs_extruded.html)) : 
 ```js
 import * as itowns from 'itowns';
 import * as THREE from 'three';
 
-function extrudeBuildings(properties) {
-    return properties.hauteur;
-}
+const wfsSource = new itowns.WFSSource({
+    url: 'http://wxs.ign.fr/3ht7xcw6f7nciopo16etuqp2/geoportail/wfs?',
+    version: '2.0.0',
+    typeName: 'BDTOPO_BDD_WLD_WGS84G:bati_remarquable,BDTOPO_BDD_WLD_WGS84G:bati_indifferencie,BDTOPO_BDD_WLD_WGS84G:bati_industriel',
+    projection: 'EPSG:4326',
+    zoom: { min: 15, max: 15 },
+    format: 'application/json',
+});
 
-let bati ={
-    type: 'geometry',
+let batiLayer = new itowns.GeometryLayer('Buildings', new THREE.Group(), {
     update: itowns.FeatureProcessing.update,
     convert: itowns.Feature2Mesh.convert({
+        extrude:  (p) => p.hauteur,
         color: () => new THREE.Color(0xcab0ff),
-        extrude: extrudeBuildings,
-        altitude: () => 0, }),
-    //onMeshCreated: ,
-    //filter: acceptFeature,
-    url: 'http://wxs.ign.fr/72hpsel8j8nhb5qgdh07gcyp/geoportail/wfs?',
-    networkOptions: { crossOrigin: 'anonymous' },
-    protocol: 'wfs',
-    version: '2.0.0',
-    id: 'WFS Buildings',
-    typeName: 'BDTOPO_BDD_WLD_WGS84G:bati_remarquable,BDTOPO_BDD_WLD_WGS84G:bati_indifferencie,BDTOPO_BDD_WLD_WGS84G:bati_industriel',
-    level: 15,
-    projection: 'EPSG:4326',
-    ipr: 'IGN',
-    format: 'application/json',
-}
+    }),
+    overrideAltitudeInToZero: true,
+    source: wfsSource
+});
 
-export default bati;
+export default batiLayer;
 ```
-La couche est de type 'geometry', et on peut lui passer un certain nombre de paramètres, outre ceux du flux wfs, notamment, le 'level' à partir duquel on affiche la couche.
-
 Les attributs 'update' et 'convert' font référence à des fonctions de callbacks qui seront utilisées pour le rendu et la mise à jour de l'affichage des features récupérées du flux.
 
 Seule 'update' est obligatoire, et on lui passera généralement une fonction pré existante, `itowns.FeatureProcessing.update`.
@@ -256,16 +238,20 @@ Pour l'attribut 'convert', on pourra lui passer la fonction `itowns.Feature2Mesh
 Dans notre `main.js`, on importe l'objet `bati` et on l'ajoute comme précédemment : 
 ```js
 import * as itowns from 'itowns';
-import DARK from './layers/DARK';
-import bati from './layers/bati';
+import darkJson from './layers/dark'
+import batiLayer from './layers/bati'
 
 let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
 let viewerDiv = document.getElementById('viewerDiv');
 
 let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+let darkSource = new itowns.TMSSource(darkJson.source);
+let darkLayer = new itowns.ColorLayer('DARK', {
+    source: darkSource,
+});
 
-globeView.addLayer(DARK);
-globeView.addLayer(bati);
+globeView.addLayer(darkLayer);
+globeView.addLayer(batiLayer)
 ```
 
 En "recompilant", puis en zoomant suffisamment, on a : 
@@ -287,20 +273,24 @@ On peut aussi utiliser l'objet `Promise`, comme dans les exemples d'**itowns**, 
 Notre `main.js` devient alors : 
 ```js
 import * as itowns from 'itowns';
-import DARK from './layers/DARK';
-import bati from './layers/bati';
+import darkJson from './layers/dark'
+import batiLayer from './layers/bati'
 
-let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 2500 };
+let positionOnGlobe = { longitude: 2.351323, latitude: 48.856712, altitude: 25000000 };
 let viewerDiv = document.getElementById('viewerDiv');
 
 let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
+let darkSource = new itowns.TMSSource(darkJson.source);
+let darkLayer = new itowns.ColorLayer('DARK', {
+    source: darkSource,
+});
 
 let layersLoaded = async function loadLayers() {
     console.log('loading dark');
-    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    const dark = await globeView.addLayer(darkLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--dark done');
     console.log('loading bati');
-    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    const batitopo = await globeView.addLayer(batiLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--bati done');
     return dark && batitopo;
 }();
