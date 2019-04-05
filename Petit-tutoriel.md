@@ -24,7 +24,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
   * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
-  * [Faire du picking](#picking) **[TODO]**
+  * [Faire du picking](#picking)
   * [Utiliser un  shader comme material](#shader) **[TODO]**
 
 ***
