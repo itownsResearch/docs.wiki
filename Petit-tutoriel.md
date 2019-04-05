@@ -431,7 +431,7 @@ On va juste compléter notre fichier `css/style.css` afin de faire apparaître l
 }
 ```
 
-Enfin, dans le `main.js`, on va importer `GuiTools`, l'utiliser pour créer un élément de menu appelé `menuDiv`, et ajouter des entrées correspondant aux layers ajoutés, une fois ces derniers chargés, avec la méthode `addImageryLayersGUI` :
+Enfin, dans le `main.js`, on va importer `GuiTools`, l'utiliser pour créer un élément de menu appelé `menuDiv`, et ajouter des entrées correspondant aux layers ajoutés, une fois ces derniers chargés, avec la méthode `addLayersGUI` :
 ```js
 import * as itowns from 'itowns';
 import darkJson from './layers/dark'
@@ -475,7 +475,7 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     }
 });
 ```
-Nous allons modifier cette méthode `addLayersGUI` afin qu'elle prenne en compte les couches vectorielles, en nous inspirant du code existant. On va créer 
+Nous allons modifier cette méthode `addLayersGUI` afin qu'elle prenne en compte les couches vectorielles, en nous inspirant du code existant. On crée sur le modèle des méthodes existantes, `addGeometryLayerGUI` et `addGeometryLayersGUI` : 
 
 ```js
 /* ./GUI/GuiTools.js */
@@ -513,7 +513,7 @@ GuiTools.prototype.addGeometryLayersGUI = function addGeometryLayersGUI(layers) 
 /* ... */
 ```
 
-En n'oubliant pas de compléter le constructeur avec un élément geometryGui
+En n'oubliant pas de compléter le constructeur avec un élément geometryGui : 
 ```js
 function GuiTools(domId, view, w) {
     var width = w || 245;
@@ -540,22 +540,6 @@ function GuiTools(domId, view, w) {
     }
 }
 ```
-Puis dans le `main.js`, on complètera :
-```js
-globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () => {
-    console.log('globe initialized');
-    if (await layersLoaded) {
-        console.log('layers loaded!');
-        console.log('adding layers to menu!');
-        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
-        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
-        console.log('menu completed');
-    } else {
-        console.error('something bad happened during layers loading..');
-    }
-});
-```
-
 Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l'opacité de nos couches :
 
 <img src="images/tuto/menu.png" width=800 />
