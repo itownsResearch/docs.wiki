@@ -546,7 +546,7 @@ Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l
 
 <a id="json_vector"/>
 
-## Ajout d'une couche vectorielle à partir d'un fichier GeoJson
+## ~Ajout d'une couche vectorielle à partir d'un fichier GeoJson~ [NOT OK]
 
 Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche géométrique directement à partir du fichier GeoJson. On va donc créer une petite fonction utilitaire pour le faire.
 
@@ -554,7 +554,7 @@ On commencera par ajouter ce [fichier](https://raw.githubusercontent.com/itownsR
 
 Ensuite, dans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
 
-On va écrire une fonction prenant en paramètres le chemin du GeoJson, l'id de la couche qu'on souhaite créer, et le globeView, et qui va renvoyer un layer géométrique contenant les features du GeoJson.
+On va écrire une fonction prenant en paramètres le chemin du GeoJson, l'id de la couche qu'on souhaite créer, et le globeView, et qui va renvoyer un layer géométrique contenant les features du GeoJson.~
 ```js
 import * as itowns from 'itowns';
 import * as THREE from 'three';
@@ -590,7 +590,7 @@ async function createGeomLayer(json, id, globeView){
 export { createGeomLayer };
 ```
 
-C'est un vilain hack, bricolé : on crée explicitement la couche, et on lui ajoute un objet (`obj`) de type "Group" de Three.js, en complétant quelques propriétés pour que ça marche...
+~C'est un vilain hack, bricolé : on crée explicitement la couche, et on lui ajoute un objet (`obj`) de type "Group" de Three.js, en complétant quelques propriétés pour que ça marche...
 
 Dans l'idéal on ajouterai une couche wfs normalement, mais c'est pour les besoins de l'exercice.
 
