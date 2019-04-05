@@ -22,7 +22,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
 * Un peu plus avancé
   * [Gérer du code asynchrone pour le chargement des couches](#async)
   * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
-  * [Une petite interface](#interface) **[TODO]**
+  * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
   * [Faire du picking](#picking) **[TODO]**
   * [Utiliser un  shader comme material](#shader) **[TODO]**
@@ -321,7 +321,7 @@ Créer un répertoire `data` à la base du projet, et y copier ce [fichier json]
 
 C'est un ensemble de multipolygones, représentant quelques parcelles.
 
-On va ajouter dans `src/layers`, un fichier `parcelles_raster.json` qui va permettre de le charger avec `globeView.addLayer` :
+On va ajouter dans `src/layers`, un fichier `parcelles_raster.js` qui va créer un Layer rasterisé à partir du GeoJson de parcelles :
 ```js
 import * as itowns from 'itowns';
 import parcellesJson from '../../data/parcelles_sample'
@@ -434,26 +434,32 @@ On va juste compléter notre fichier `css/style.css` afin de faire apparaître l
 Enfin, dans le `main.js`, on va importer `GuiTools`, l'utiliser pour créer un élément de menu appelé `menuDiv`, et ajouter des entrées correspondant aux layers ajoutés, une fois ces derniers chargés, avec la méthode `addImageryLayersGUI` :
 ```js
 import * as itowns from 'itowns';
-import DARK from './layers/DARK';
-import bati from './layers/bati';
-import parcelles_raster from './layers/parcelles_raster';
+import darkJson from './layers/dark'
+import batiLayer from './layers/bati'
+import buildParcellesLayer from './layers/parcelles_raster';
 import GuiTools from './GUI/GuiTools'
 
 let positionOnGlobe = { longitude: 2.46315, latitude: 48.819609, altitude: 5500 };
 let viewerDiv = document.getElementById('viewerDiv');
 
 let globeView = new itowns.GlobeView(viewerDiv, positionOnGlobe);
-
 const menuGlobe = new GuiTools('menuDiv', globeView);
 
-let layersLoaded = async function loadLayers() {
+let darkSource = new itowns.TMSSource(darkJson.source);
+let darkLayer = new itowns.ColorLayer('DARK', {
+    source: darkSource,
+});
+
+
+let loadLayers = async function() {
     console.log('loading dark');
-    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    const dark = await globeView.addLayer(darkLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--dark done');
     console.log('loading bati');
-    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    const batitopo = await globeView.addLayer(batiLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--bati done');
     console.log('loading parcelles');
+    let parcelles_raster = await buildParcellesLayer();
     const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--parcelles done');
     return dark && batitopo && parcelles;
@@ -463,34 +469,39 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     console.log('globe initialized');
     if (await layersLoaded) {
         console.log('layers loaded!');
-        menuGlobe.addImageryLayersGUI(globeView.getLayers( l => l.type === 'color'));
+        menuGlobe.addLayersGUI();
     } else {
         console.error('something bad happened during layers loading..');
     }
 });
 ```
-La fonction `addImageryLayersGUI` attend un tableau de layers, qu'on obtient en utilisant la fonction `GlobeView.getLayers`, avec comme paramètre une fonction anonyme qui filtre les layers de type image.
-
-Il n'y a pas dans `GuiTools.js` de fonctions équivalentes pour ajouter les couches vectorielles au menu, mais nous allons la créer en nous inspirant du code déjà présent. On ajoutera au code, les fonctions suivantes :
+Nous allons modifier cette méthode `addLayersGUI` afin qu'elle prenne en compte les couches vectorielles, en nous inspirant du code existant. On va créer 
 
 ```js
 /* ./GUI/GuiTools.js */
 
 /* ... */
+GuiTools.prototype.addLayersGUI = function fnAddLayersGUI() {
+    function filterColor(l) { return l.isColorLayer; }
+    function filterElevation(l) { return l.isElevationLayer; }
+    /* ajout */
+    const filterGeometry = l => l.isGeometryLayer && l.id !== 'globe' && l.id !== 'atmosphere';
+    /******/
+    this.addImageryLayersGUI(this.view.getLayers(filterColor));
+    this.addElevationLayersGUI(this.view.getLayers(filterElevation));
+    /* ajout */
+    this.addGeometryLayersGUI(this.view.getLayers(filterGeometry));
+    /******/
+    // eslint-disable-next-line no-console
+    console.info('menu initialized');
+};
+
 GuiTools.prototype.addGeometryLayerGUI = function addGeometryLayerGUI(layer) {
-    var folder = this.geometryGui.addFolder(layer.id);
-    folder.add({ visible: true }, 'visible').onChange((function updateVisibility(value) {
-        layer.visible = value;
-        this.view.notifyChange(layer);
-    }).bind(this));
-    folder.add({ opacity: 1.0 }, 'opacity').min(0.0).max(1.0).onChange((function updateOpacity(value) {
-        layer.opacity = value;
-        this.view.notifyChange(layer);
-    }).bind(this));
-    folder.add({ wireframe: false }, 'wireframe').onChange((function updateWireframe(value) {
-        layer.wireframe = value;
-        this.view.notifyChange(layer);
-    }).bind(this));
+    if (this.geometryGui.hasFolder(layer.id)) { return; }
+    const folder = this.geometryGui.addFolder(layer.id);
+    folder.add(layer, 'visible').name('Visible').onChange(() => this.view.notifyChange(layer));
+    folder.add(layer, 'opacity', 0, 1).name('Opacity').onChange(() => this.view.notifyChange(layer));
+    folder.add(layer, 'wireframe').name('Wireframe').onChange(() => this.view.notifyChange(layer));
 };
 
 GuiTools.prototype.addGeometryLayersGUI = function addGeometryLayersGUI(layers) {
@@ -499,7 +510,6 @@ GuiTools.prototype.addGeometryLayersGUI = function addGeometryLayersGUI(layers) 
         this.addGeometryLayerGUI(layers[i]);
     }
 };
-
 /* ... */
 ```
 
