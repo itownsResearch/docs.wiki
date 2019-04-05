@@ -25,7 +25,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
   * [Faire du picking](#picking)
-  * [Utiliser un  shader comme material](#shader) **[TODO]**
+  * [Utiliser un  shader comme material](#shader)
 
 ***
 
@@ -825,6 +825,7 @@ function addMeshToScene(globeView) {
     let mesh = generateMesh(position);
     globeView.scene.add(mesh);
     globeView.myObj = mesh;
+    globeView.notifyChange(true);
 }
 ```
 
@@ -862,13 +863,9 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     console.log('globe initialized');
     if (await layersLoaded) {
         console.log('layers loaded!');
-        console.log('adding layers to menu!');
-        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
-        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        menuGlobe.addLayersGUI();
         addMeshToScene(globeView);
-        console.log('menu completed');
         window.addEventListener('mousemove', pickingRaster, false);
-        window.addEventListener('mousemove', pickingGeomLayer, false);
     } else {
         console.error('something bad happened during layers loading..');
     }
@@ -1003,13 +1000,9 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     console.log('globe initialized');
     if (await layersLoaded) {
         console.log('layers loaded!');
-        console.log('adding layers to menu!');
-        menuGlobe.addImageryLayersGUI(globeView.getLayers(l => l.type === 'color'));
-        menuGlobe.addGeometryLayersGUI(globeView.getLayers(l => l.type === 'geometry' && l.id != 'globe'));
+        menuGlobe.addLayersGUI();
         addMeshToScene(globeView);
-        console.log('menu completed');
         window.addEventListener('mousemove', pickingRaster, false);
-        window.addEventListener('mousemove', pickingGeomLayer, false);
         animate();
     } else {
         console.error('something bad happened during layers loading..');
