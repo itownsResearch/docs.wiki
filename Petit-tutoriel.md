@@ -317,7 +317,7 @@ main.js:29 layers loaded!
 
 ## Ajout d'une couche rasterisée à partir d'un fichier GeoJson
 
-Créer un répertoire `data` à la base du projet, et y copier ce [fichier json](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/parcelles_sample.json).
+Créer un répertoire `data` à la base du projet, et y copier ce [fichier json](https://raw.githubusercontent.com/itownsResearch/tutorial/master/data/parcelles_sample.json).
 
 C'est un ensemble de multipolygones, représentant quelques parcelles.
 
