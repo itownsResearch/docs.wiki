@@ -8,7 +8,7 @@ Un point d'entrée possible mais limité peut se trouver [ici](https://github.co
 Le but de ce tutoriel, est de voir comment intégrer quelques sources de données, et de manière générale, manipuler **itowns**. Il ne fait aucunement figure d'autorité.
 La documentation **d'itowns** est disponible sur le [site du projet](http://www.itowns-project.org/).
 
-Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/basic_tutorial). **[Pas encore mis à jour]**
+Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itownsResearch/tutorial).
 
 ***
 * Mise en place des outils et de la structure du projet  
