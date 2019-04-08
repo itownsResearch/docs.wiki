@@ -546,7 +546,7 @@ Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l
 
 <a id="json_vector"/>
 
-## ~Ajout d'une couche vectorielle à partir d'un fichier GeoJson~ [NOT OK]
+## Ajout d'une couche vectorielle à partir d'un fichier GeoJson~ [WIP]
 
 On commencera par ajouter ce [fichier](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/simuls_sample.json) geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
 
@@ -577,7 +577,8 @@ const simulLayer = new itowns.GeometryLayer('simuls', new THREE.Group(), {
     source: simulSource
 });
 
-export {simulLayer}```
+export {simulLayer}
+```
 
 Puis dans le `main.js`, après avoir importé notre couche
 ```js
