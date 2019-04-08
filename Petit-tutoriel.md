@@ -23,7 +23,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Gérer du code asynchrone pour le chargement des couches](#async)
   * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
   * [Une petite interface](#interface)
-  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[WIP code is buggy in iTowns for now]**
+  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[WIP somewhat buggy code]**
   * [Faire du picking](#picking)
   * [Utiliser un  shader comme material](#shader)
 
