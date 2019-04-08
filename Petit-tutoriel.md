@@ -23,7 +23,7 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Gérer du code asynchrone pour le chargement des couches](#async)
   * [Ajouter une couche rasterisée à partir d'un GeoJSON](#json_raster)
   * [Une petite interface](#interface)
-  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[TODO]**
+  * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[WIP code is buggy in iTowns for now]**
   * [Faire du picking](#picking)
   * [Utiliser un  shader comme material](#shader)
 
@@ -548,73 +548,58 @@ Ce qui nous permet d'avoir un petit menu permettant d'afficher/cacher, changer l
 
 ## ~Ajout d'une couche vectorielle à partir d'un fichier GeoJson~ [NOT OK]
 
-Contrairement à un flux WFS, on ne pourra pas (encore ?) ajouter une couche géométrique directement à partir du fichier GeoJson. On va donc créer une petite fonction utilitaire pour le faire.
-
 On commencera par ajouter ce [fichier](https://raw.githubusercontent.com/itownsResearch/basic_tutorial/master/data/simuls_sample.json) geojson au répertoire `data`, il contient des multipolygones de cuboïdes représentant des bâtiments simulés.
 
-Ensuite, dans `src` on créera un sous répertoire `utils` dans lequel on va créer un fichier `src/utils/Json2GeomLayer.js`.
-
-On va écrire une fonction prenant en paramètres le chemin du GeoJson, l'id de la couche qu'on souhaite créer, et le globeView, et qui va renvoyer un layer géométrique contenant les features du GeoJson.~
+Dans `src/layers` on va créer un fichier 'json_geom.js
 ```js
 import * as itowns from 'itowns';
 import * as THREE from 'three';
+import simulsJson from '../../data/simuls_sample.json'
 
-let colorize = () => new THREE.Color(0x00ff55);
-let extrudeBuildings = (p) => p.hauteur;
+const simulSource = new itowns.FileSource({
+    fetchedData: simulsJson,
+    crsOut: 'EPSG:4326', //view.tileLayer.extent.crs,
+    projection: 'EPSG:4326',
+    format: 'application/json',
+    zoom: { min: 7, max: 20 },
+    mergeFeatures: false,
+});
 
-async function createGeomLayer(json, id, globeView){
-    const features = await itowns.Fetcher.json(json).
-    then(json => itowns.GeoJsonParser.parse(json, {  crsOut: globeView.referenceCrs }));
-    
-    let options = {
-        extrude: extrudeBuildings,
-        color: colorize,
-    }
-    let obj = itowns.Feature2Mesh.convert(options)(features);   
-    let layer = new itowns.GeometryLayer(id, obj);
-    layer.type = 'geometry';
-    layer.update = itowns.FeatureProcessing.update; 
-    layer.tileInsideLimit = () => false;
+const simulLayer = new itowns.GeometryLayer('simuls', new THREE.Group(), {
+    update: itowns.FeatureProcessing.update,
+    convert: itowns.Feature2Mesh.convert({
+        //altitude: () => 1,
+        extrude:  (p) => { console.log("pppp", p); return 30},
+        color: () => new THREE.Color(0xffb00b),
+        batchId: (p, fId) => { console.log("fffId", fId) ; fId }
+    }),
+    //overrideAltitudeInToZero: true,
+    source: simulSource
+});
 
-    layer.threejsLayer = globeView.mainLoop.gfxEngine.getUniqueThreejsLayer();
-    obj.layers.set(layer.threejsLayer);
-    obj.layer = layer.id;
-    for (const c of obj.children) {
-        c.layer = layer.id;
-        c.layers.set(layer.threejsLayer)
-    };
-    
-    return layer;
-}
+export {simulLayer}```
 
-export { createGeomLayer };
-```
-
-~C'est un vilain hack, bricolé : on crée explicitement la couche, et on lui ajoute un objet (`obj`) de type "Group" de Three.js, en complétant quelques propriétés pour que ça marche...
-
-Dans l'idéal on ajouterai une couche wfs normalement, mais c'est pour les besoins de l'exercice.
-
-Puis dans le `main.js`, après avoir importé notre fonction utilitaire
+Puis dans le `main.js`, après avoir importé notre couche
 ```js
-import { createGeomLayer } from './utils/Json2GeomLayer';
+import { simulLayer } from './layers/json_geom'
 ```
 
 On complète notre fonction `loadLayers` :
 ```js
-let layersLoaded = async function loadLayers() {
+let loadLayers = async function() {
     console.log('loading dark');
-    const dark = await globeView.addLayer(DARK).then(() => true).catch((r) => { console.error(r); return false });
+    const dark = await globeView.addLayer(darkLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--dark done');
     console.log('loading bati');
-    const batitopo = await globeView.addLayer(bati).then(() => true).catch((r) => { console.error(r); return false });
+    const batitopo = await globeView.addLayer(batiLayer).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--bati done');
     console.log('loading parcelles');
+    let parcelles_raster = await buildParcellesLayer();
     const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
     console.log('--parcelles done');
     console.log('loading bati simulé');
-    let geomLayer = await createGeomLayer('./data/simuls_sample.json', 'simulsFeats', globeView);
-    let simuls = await globeView.addLayer(geomLayer).then(() => true).catch((r) => { console.error(r); return false });;
-    console.log('bati simulé done');
+    let simuls = await globeView.addLayer(simulLayer).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati simulé done');
     return dark && batitopo && parcelles && simuls;
 }();
 ```
