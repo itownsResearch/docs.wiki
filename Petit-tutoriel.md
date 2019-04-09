@@ -25,7 +25,9 @@ Le code obtenu en fin de tutoriel est disponible [ici](https://github.com/itowns
   * [Une petite interface](#interface)
   * [Ajouter une couche vectorielle à partir d'un GeoJSON](#json_vector) **[WIP somewhat buggy code]**
   * [Faire du picking](#picking)
-  * [Utiliser un  shader comme material](#shader)
+  * [Utiliser un shader comme material](#shader)
+* Miscellaneous
+  * [Ajouter une couche rasterisée à partir d'un ShapeFile](#shape_raster)
 
 ***
 
@@ -363,7 +365,7 @@ c'est assez similaire à ce qu'on a fait précédemment, avec un layer de type `
 
 On peut styliser à minima avec un attribut "style" correspondant à un sous-ensemble d'attributs de ce que l'on peut faire avec `<canvas>`.
 
-On importela fonction pour créer le Layer dans le `main.js`, et on change les coordonnées de départ pour centrer la vue sur les parcelles (du côté de Joinville-le-Pont) :
+On importe la fonction pour créer le Layer dans le `main.js`, et on change les coordonnées de départ pour centrer la vue sur les parcelles (du côté de Joinville-le-Pont) :
 ```js
 /* ... */
 import buildParcellesLayer from './layers/parcelles_raster';
@@ -995,8 +997,64 @@ globeView.addEventListener(itowns.GLOBE_VIEW_EVENTS.GLOBE_INITIALIZED, async () 
     }
 });
 ```
-
-
 That's all folks !
+
+<a id="shape_raster"/>
+
+## Rastériser un shapefile
+
+C'est le même principe que pour un GeoJSON, on crée une source pour fetcher le fichier Shape, et on crée une couche ColorLayer à partir de cette source.
+
+Par exemple, on pourra récupérer les fichiers d'un shapefile disponible [ici](https://github.com/itownsResearch/tutorial/tree/master/data/test) (couche de batiments près de la Roche sur Yon) et les mettre dans le répertoire `data`, puis dans `src/layers` on créera le fichier `shape_bati.js` : 
+
+```js
+import * as itowns from 'itowns';
+const getShapeSource = async function(){
+    const res = await itowns.Fetcher.multiple('data/test/batis_from_the_deep', {
+        arrayBuffer: ['shp', 'dbf', 'shx'],
+        text: ['prj'],
+    });
+    const feature = await itowns.ShapefileParser.parse(res, { buildExtent: true, crsOut: 'EPSG:4326' });
+    const source = new itowns.FileSource({ parsedData: feature, zoom: { min: 14, max: 21 }, projection: 'EPSG:4326' });
+    return source;
+}
+
+async function buildShapeRasterLayer() {
+    const shapeSource = await getShapeSource();
+    const shapeLayer = new itowns.ColorLayer('deepLearnedbatis', { source: shapeSource, style: {fill : 'green', stroke: 'yellow'} } );
+    return shapeLayer;
+}
+export { buildShapeRasterLayer }
+```
+
+Dans le `main.js` on importera la méthode `buildShapeRasterLayer` pour construire la couche et l'ajouter au GlobeView, comme précédemment : 
+```js
+/* ... */
+import {buildShapeRasterLayer} from './layers/shape_batis'
+/* ... */
+/* ... */
+let loadLayers = async function() {
+    console.log('loading dark');
+    const dark = await globeView.addLayer(darkLayer).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--dark done');
+    console.log('loading bati');
+    const batitopo = await globeView.addLayer(batiLayer).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati done');
+    console.log('loading parcelles');
+    let parcelles_raster = await buildParcellesLayer();
+    const parcelles = await globeView.addLayer(parcelles_raster).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--parcelles done');
+    console.log('loading bati simulé');
+    let simuls = await globeView.addLayer(simulLayer).then(() => true).catch((r) => { console.error(r); return false });
+    console.log('--bati simulé done');
+    console.log('loading shapes for rasterization')
+    let batisFromShp = await buildShapeRasterLayer();
+    let shapes = await globeView.addLayer(batisFromShp).then(() => true).catch((r) => { console.error(r); return false });
+    //const shapes = true
+    console.log('--shapefile done');
+    return dark && batitopo && parcelles && simuls && shapes;
+}();
+```
+
 
 
