@@ -15,6 +15,8 @@ For pointers on setting up a development environment, you can start [here](Mise-
 
 [More comprehensive tutorial, basic data loading, picking, ... **(french)** ](Petit-tutoriel)
 
+[Playing with style](https://github.com/itownsResearch/docs/wiki/Playing-with-style)
+
 ## Examples
 [Official examples](http://www.itowns-project.org/itowns/examples/index.html)
 
