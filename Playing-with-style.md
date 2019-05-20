@@ -95,11 +95,11 @@ We can pass textures, arrays, vectors... to shaders. Here is the set of uniforms
 
 
 # Let's start to modify the rendering!
-1. Changing the edges color.
+##Changing the edges color.
 As you can see we create the shaders with default value.
 
-` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0x4d1a36));`
+    ` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0x4d1a36));`
 
 So if we want to modify (as static) the edges color lets change the color value to Yellow (255,255,0) with:
 
-` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0xffff00));`
+    ` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0xffff00));`
