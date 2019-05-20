@@ -1,4 +1,4 @@
-# Introduction
+# I Introduction
  In this short tutorial we are going to play with building stylization (in a simple water flood demo).
 You will be able to change buildings style (edges, roof, walls) using shaders.
  For a simpler tutorial to show buildings with just a few lines of code see  
@@ -9,14 +9,14 @@ You will be able to change buildings style (edges, roof, walls) using shaders.
 ### live demo: https://itownsresearch.github.io/itowns/examples/stylization.html
 
 
-# Work on your computer
+## Work on your computer
 This demo is using itowns.js from itownsresearch (https://github.com/itownsResearch/itowns)
 You will find the build in dist/
 - The simplest use for you is to copy the repository and it will work directly on your computer (using a local server)! 
 - The other way to work for this tutorial is to use npm as a server and also rebuild the source (not really needed!)
 
 
-# Let's start!
+# II Let's start!
 ## Get the source
 The sources are here: https://github.com/itownsResearch/itowns
 - You can download the zip or clone the repo (git clone https://github.com/itownsResearch/itowns)
@@ -33,4 +33,62 @@ The sources are here: https://github.com/itownsResearch/itowns
 
      `npm start`
 
-# Let's understand the code and play with it
+# III Let's understand the code and play with it
+All the code is in the file **itowns_/examples/stylization.html_**
+
+The first lines of code create the Globe and add WMTS data such as aerial imagery and Digital Terrain Model, (up to line 70 it is basic itowns code for creating a globe, more detail in the dedicated tutorial http://www.itowns-project.org/itowns/docs/#tutorials/Create-a-simple-globe).
+
+The important part of this tutorial regards the building.
+We access the buildings data using a WFS (Web Feature Service) which serves buildings infos as polygon with height, zbottom and attributes: `new itowns.WFSSource()`
+We then add to itowns a geometry layer for this service `itowns.GeometryLayer()`
+
+The possibility we use here to tune the rendering of the building is to create specific shaders.
+
+l148: `onMeshCreated: modifyShader, `
+
+
+           `// Here we affect the shader we created for the different parts of the building
+            // Wall, roof and edges
+            function modifyShader(mesh) {
+
+                // Start with super small scale (scaling effect at load)
+                mesh.scale.z = 0.01;
+                meshes.push(mesh);
+
+                // Get the mesh created ( a group with 3 children)
+                var walls = mesh.children[0];
+                var roof = mesh.children[1];
+                var edges = mesh.children[2];
+
+                // Affect the shader you created
+                roof.material = ShadMatRoof;
+                walls.material = ShadMatWalls;
+                edges.material = ShadMatEdges;
+
+            };`
+
+As you see here we affect different shaders for each building parts (roof, walls, edges).
+If you are a beginner on shaders have a look here: https://aerotwist.com/tutorials/an-introduction-to-shaders-part-1/
+
+To make this example simple, all the different shaders will share the same uniforms (a uniform is a property commune for all vertices and fragments)
+
+We can pass textures, arrays, vectors... to shaders. Here is the set of uniforms we use in order to play with the color, animation (using a time variable that is always updated), etc.
+
+`
+            function createMaterial(vShader, fShader, defaultColor) {
+
+                // Default parameters taking into account by shaders in their initial state
+
+                let uniforms = {
+                    texture_roof: {type : 'sampler2D', value : texture_roof},   // Texture for modelisation of roof
+                    texture_walls: {type : 'sampler2D', value : texture_walls}, // Texture for modelisation of walls
+                    mode: {type: 'i', value: 0},                                // Shader mode : it's an integer between 0 and 1 : 0 = color mode, 1 = texture mode
+                    color: {type: 'c', value: defaultColor},                    // Default color parameter
+                    opacity: {type: 'f', value: 1.0},                           // Default opacity parameter
+                    texture_scale : {type: 'f', value: 0.01},                   // Scale factor on texture (float between 0.0 and 1.0)
+                    time       : {type: 'f', value: time},                      // time to create animation
+                    currentPos:  new THREE.Uniform(currentPos),                 // Current position in the trace
+                    darkenBottom: {type: 'i', value: 1},                        // Option to darken the bottom of buildings wall
+                    waterHeight: {type: 'f', value: waterHeightAtStart}, 
+                };
+`
