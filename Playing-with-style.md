@@ -108,13 +108,14 @@ See the result:
 ![Yellow edges](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_1.jpg)
 
 
-Let's see how it works inside the edges fragment shader around line 301 `const fragmentShader_edges`
+Let's see how it works inside the edges fragment shader around line 301
+ `const fragmentShader_edges`
 
 It is a one line shader just attribuying the color we passed as a uniform parameter 
 
 `gl_FragColor = vec4(color, opacity);`
 
-Let's try to make the color react to a uniform that the user modify, for example the waterHeight (connected to the menu slider). We add a line that remove the Green channel to it remains only the red
+Let's try to make the color react to a uniform that the user modifies, for example the waterHeight (connected to the menu slider). We add a line that remove the Green channel to it remains only the red
 `gl_FragColor.g = 1. - waterHeight / 60.;`
 See the result when moving the slider to the max (60):
 ![red edges](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_2.jpg)
