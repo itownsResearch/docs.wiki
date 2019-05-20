@@ -34,7 +34,7 @@ The sources are here: https://github.com/itownsResearch/itowns
      `npm start`
 
 # III Let's understand the code and play with it
-All the code is in the file itowns_/examples/stylization.html
+All the code is in the file **itowns_/examples/stylization.html**
 
 The first lines of code create the Globe and add WMTS data such as aerial imagery and Digital Terrain Model, (up to line 70 it is basic itowns code for creating a globe, more detail in the dedicated tutorial http://www.itowns-project.org/itowns/docs/#tutorials/Create-a-simple-globe).
 
