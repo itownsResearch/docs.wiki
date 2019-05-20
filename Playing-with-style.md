@@ -68,7 +68,7 @@ l148: `onMeshCreated: modifyShader, `
             };`
 
 As you see here we affect different shaders for each building parts (roof, walls, edges).
-If you are a beginner on shaders have a look here: https://aerotwist.com/tutorials/an-introduction-to-shaders-part-1/
+**If you are a beginner on shaders have a look here: https://aerotwist.com/tutorials/an-introduction-to-shaders-part-1/**
 
 To make this example simple, all the different shaders will share the same uniforms (a uniform is a property commune for all vertices and fragments)
 
@@ -92,3 +92,11 @@ We can pass textures, arrays, vectors... to shaders. Here is the set of uniforms
                     waterHeight: {type: 'f', value: waterHeightAtStart}, 
                 };
 `
+
+
+# Let's start to modify the rendering!
+1. Changing the edges color.
+As you can see we create the shaders with default value.
+` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0x4d1a36));`
+So if we want to modify (as static) the edges color lets change the color value with:
+` let ShadMatEdges = createMaterial(vertexShader, fragmentShader_edges, new THREE.Color(0x00ffff));`
