@@ -24,10 +24,13 @@ The sources are here: https://github.com/itownsResearch/itowns
 ## Launch the demo
 - For webpages to work fine locally you will need a webserver. You can use appache, python, node... Then the demo will be accessible at **localhost:[yourport]/examples/stylization.html**
 (You can see all examples at localhost:[yourport]/examples)
-- If you have npm, you can install a very light http server using command `npm install -g http-server` and then launch it just with the command `http-server` and you are ready to go.
+- Note, if you have npm, you can install a very light http server using command `npm install -g http-server` and then launch it just with the command `http-server` and you are ready to go.
 - Another technic that offer the possibility to modify itowns core:
    - install npm (it comes with nodejs https://nodejs.org/en/)
-   - after cloning/copying the itownsresearch/itowns sources, in itowns directory: `npm install`
-`npm start`
+   - after cloning/copying the itownsresearch/itowns sources, in itowns directory:
+    
+     `npm install`
 
+     `npm start`
 
+# Let's understand the code and play with it
