@@ -5,8 +5,9 @@ You will be able to change buildings style (edges, roof, walls) using shaders.
  _http://www.itowns-project.org/itowns/docs/#tutorials/Display-a-geometry-layer_
 
 # Plan
-## Let's Start
-## Understand the code and play with it
+- Let's Start
+- Understand the code and play with it
+- Working with shaders
 
 ![title image](https://github.com/itownsResearch/docs/blob/master/stylizationImageTitle.jpg?raw=true)
 ### live demo: https://itownsresearch.github.io/itowns/examples/stylization.html
@@ -40,11 +41,12 @@ All the code is in the file **itowns_/examples/stylization.html**
 
 The first lines of code create the Globe and add WMTS data such as aerial imagery and Digital Terrain Model, (up to line 70 it is basic itowns code for creating a globe, more detail in the dedicated tutorial http://www.itowns-project.org/itowns/docs/#tutorials/Create-a-simple-globe).
 
-The important part of this tutorial regards the building.
-We access the buildings data using a WFS (Web Feature Service) which serves buildings infos as polygon with height, zbottom and attributes: `new itowns.WFSSource()`
+The important part of this tutorial regards the **buildings stylization**.
+We access the buildings data through a WFS (Web Feature Service) which serves buildings infos as polygon with height, zbottom and attributes: `new itowns.WFSSource()`
+_You can have a look in your network console on the WFS data we receive_
 We then add to itowns a geometry layer for this service `itowns.GeometryLayer()`
 
-The possibility we use here to tune the rendering of the building is to create specific shaders.
+The cool possibility we use here to tune the rendering of the building is to create specific shader materials that we affect after the building meshes are created.
 
 l148: `onMeshCreated: modifyShader, `
 
@@ -96,7 +98,7 @@ We can pass textures, arrays, vectors... to shaders. Here is the set of uniforms
 `
 
 
-# Let's start to modify the rendering!
+# Working with shaders to modify the rendering!
 ## Changing the edges color.
 As you can see we create the shaders with default value.
 l374:
@@ -117,7 +119,8 @@ It is a one line shader just attribuying the color we passed as a uniform parame
 
 `gl_FragColor = vec4(color, opacity);`
 
-Let's try to make the color react to a uniform that the user modifies, for example the waterHeight (connected to the menu slider). We add a line that remove the Green channel to it remains only the red
+Let's try to make the color react to a uniform that the user modifies, for example the waterHeight (connected to the menu slider). We add a line of code that removes the green channel so it remains only the red (it was yellow (1.,1.,0.) before)
+
 `gl_FragColor.g = 1. - waterHeight / 60.;`
 
 See the result when moving the slider to the max (60):
