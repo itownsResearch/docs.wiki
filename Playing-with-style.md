@@ -138,6 +138,16 @@ Here is the result:
 ![style reflection](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_3.jpg)
 
 
-# 
+# Let's change the comportment of the roofs
+If you look carefully the roof fragment shader around l297, we compare the height of the building bottom with the height of the water and change its color dynamically using the always updated time
+
+`if( vZbottom < waterHeight) gl_FragColor.r *= abs(sin(time  + normUV.x ));`
+
+Now, let's say we want the roofs to flash in red when the water start to touch the building. We could do:
+
+`if( vZbottom < waterHeight) gl_FragColor.r = sin(time * 50.);`
+
+Using sinus is convenient to make a regular variation such as a flash. You can change the speed with the coefficient you apply.
+
 
 
