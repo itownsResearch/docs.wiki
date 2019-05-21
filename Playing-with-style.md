@@ -127,10 +127,16 @@ See the result when moving the slider to the max (60):
 
 ![red edges](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_2.jpg)
 
-Before we go back to shader implementation, note that you can use THREEJS (the 3D library iTowns uses) material, they are many! (ex https://threejs.org/examples/?q=material#webgl_materials_bumpmap)
+Before we go back to shader implementation, note that you can more simply use THREEJS (the 3D library iTowns uses) material, they are many! (ex https://threejs.org/examples/?q=material#webgl_materials_bumpmap)
 
 Look in the code around l370, I created a THREEJS material to create some reflection. Let's affect this material to the roof and walls instead of the previous custom one.
- `let ShadMatRoof  = mat;
-  let ShadMatWalls = mat;
-`
+
+`let ShadMatRoof  = mat;`
+`let ShadMatWalls = mat;`
+
+Here is the result:
+![style reflection](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_3.jpg)
+
+
+
 
