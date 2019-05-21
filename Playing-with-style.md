@@ -4,10 +4,12 @@ You will be able to change buildings style (edges, roof, walls) using shaders.
  For a simpler tutorial to show buildings with just a few lines of code see  
  _http://www.itowns-project.org/itowns/docs/#tutorials/Display-a-geometry-layer_
 
+# Plan
+## Let's Start
+## Understand the code and play with it
 
 ![title image](https://github.com/itownsResearch/docs/blob/master/stylizationImageTitle.jpg?raw=true)
 ### live demo: https://itownsresearch.github.io/itowns/examples/stylization.html
-
 
 ## Work on your computer
 This demo is using itowns.js from itownsresearch (https://github.com/itownsResearch/itowns)
