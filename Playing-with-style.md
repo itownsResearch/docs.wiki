@@ -25,7 +25,7 @@ The sources are here: https://github.com/itownsResearch/itowns
 - You can download the zip or clone the repo (git clone https://github.com/itownsResearch/itowns)
 
 ## Launch the demo
-- For webpages to work fine locally you will need a webserver. You can use appache, python, node... Then the demo will be accessible at **localhost:[yourport]/examples/stylization.html**
+- For webpages to work fine locally you will need a webserver. You can use apache, python, node... Then the demo will be accessible at **localhost:[yourport]/examples/stylization.html**
 (You can see all examples at localhost:[yourport]/examples)
 - Note, if you have npm, you can install a very light http server using command `npm install -g http-server` and then launch it just with the command `http-server` and you are ready to go.
 - Another technic that offer the possibility to modify itowns core:
@@ -138,7 +138,7 @@ Here is the result:
 ![style reflection](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationTuto_3.jpg)
 
 
-# Let's change the comportment of the roofs
+# Let's change the behaviour of the roofs
 If you look carefully the roof fragment shader around l297, we compare the height of the building bottom with the height of the water and change its color dynamically using the always updated time
 
 `if( vZbottom < waterHeight) gl_FragColor.r *= abs(sin(time  + normUV.x ));`
