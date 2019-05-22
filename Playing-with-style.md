@@ -185,6 +185,20 @@ We can then change the geometry and color using this value.
 
 
 
+# Going deeper in geometry manipulation
+In the current demo, you can see by default the buildings close to the mouse turning. (You can set it off in the menu)
+If we look at the vertex shader responsible for this, we see that we compute the position of the mouse in the tile geometry. Let's understand all the transformation for the building geometry.
+
+1) The WFS (from IGN geoportal) serves the geometry in 2D as polygon with Z in geographic coordinates for each Tile (A tile is a square part of the ellipsoid composing our 3D earth)
+2) We compute the building boxes using triangulation
+3) We compute all the coordinates relative to the tile. (buildings coords have then very small value. Z is the height)
+4) In the vertex shader then, when we manipulate building vertices, remember that the variable **_position_** is a local coordinate, not in cartesian geocentric. To get the absolute coordinate you have to multiply it by the modelMatrix.
+5) In this example code we pass the absolute coordinate of the mouse to the vertex shaders so to get the distance with the vertices we can compute the mouse coordinate in the same reference as the vertices using the modelMatrix translation.
+
+
+It is easy to understand using the itowns Debug mode (Menu: _Debug camera_ or the best for this case _LayerGlobe->SeeHelper_ that shows in orange the tile geometry under the mouse as you can see here:
+
+![turning with debug](https://raw.githubusercontent.com/itownsResearch/docs/master/turningBuildings%20Debug.gif)
 
 
 
