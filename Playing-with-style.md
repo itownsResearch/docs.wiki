@@ -201,5 +201,7 @@ It is easy to understand using the itowns Debug mode (Menu: _Debug camera_ or th
 ![turning with debug](https://raw.githubusercontent.com/itownsResearch/docs/master/turningBuildings%20Debug.gif)
 
 
+**Exercice:**
+- Make the buildings turn around the mouse (not like the example, as they turn around the center of their local coordinate system (tileGeometry))
 
 
