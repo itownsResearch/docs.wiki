@@ -151,3 +151,27 @@ Using sinus is convenient to make a regular variation such as a flash. You can c
 
 
 
+# Let's now play with the geometry!
+As you can see in the demo, the building colors and geometry react to the mouse.
+This is done using picking on the terrain and on the buildings (around l441)
+
+`            // Add 3D picking on both Terrain and Buildings`
+            `function addPickingCapability(){}`
+
+With these useful functions, we can compute the coordinate of the mouse in 3D. Note that you can remove the building pickings as it makes the framerate drop a bit.
+
+We update the shaders with that 3D value so we can adapt the rendering, both in geometry and colors
+`
+ShadMatWalls.uniforms.currentPos.value = vec3;
+ShadMatRoof.uniforms.currentPos.value = vec3;
+ShadMatEdges.uniforms.currentPos.value = vec3;
+`
+
+Then in the shaders we compute the distance between the position of the current vertex and that 3D mouse coordinate and adapt the rendering. As this distance is computed in the Vertex Shader, in order to use it in the fragment shader we pass it as a varying we call dist (a variable that is shared between vertex and fragment shader).
+Look the vertex shader (around l206):
+
+`dist = distance(posAbs.xyz, currentPos);`
+
+
+
+
