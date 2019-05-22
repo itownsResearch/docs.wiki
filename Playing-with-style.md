@@ -9,7 +9,7 @@ You will be able to change buildings style (edges, roof, walls) using shaders.
 - Understand the code and play with it
 - Working with shaders
 
-![title image](https://github.com/itownsResearch/docs/blob/master/stylizationImageTitle.jpg?raw=true)
+![title image](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationShaders.gif)
 ### live demo: https://itownsresearch.github.io/itowns/examples/stylization.html
 
 ## Work on your computer
