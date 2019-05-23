@@ -215,3 +215,7 @@ It should look like this:
 
 # Exercice II :
 - Code a Jelly effect, in the spirit of https://hal.inria.fr/hal-01105179/document
+
+It should look like this:
+
+![](https://raw.githubusercontent.com/itownsResearch/docs/master/jellyBuildings.gif)
