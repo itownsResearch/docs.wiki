@@ -224,7 +224,7 @@ It should look like this:
 # Exercice III :
 - Create an effect of fragmentation 
 
-For this, remember (or discover) that you can use the normals in the vertex shader! normal is an attribute passed by default. `(ex vec3 newpos = normal * position * coef)`
+For this, remember (or discover) that you can use the normals in the vertex shader! normal is an attribute passed by default. `(ex vec3 newpos = normal * coef * position)`
 
 Playing with normals on faces can also create nice renderings as edges won't move
 
