@@ -8,6 +8,7 @@ You will be able to change buildings style (edges, roof, walls) using shaders.
 - Let's Start
 - Understand the code and play with it
 - Working with shaders
+- Exercices
 
 ![title image](https://raw.githubusercontent.com/itownsResearch/docs/master/stylizationShaders.gif)
 ### live demo: https://itownsresearch.github.io/itowns/examples/stylization.html
@@ -201,9 +202,12 @@ It is easy to understand using the itowns Debug mode (Menu: _Debug camera_ or th
 ![turning with debug](https://raw.githubusercontent.com/itownsResearch/docs/master/turningBuildings%20Debug.gif)
 
 
-**Exercice:**
+**Exercice I :**
 - Make the buildings turn around the mouse (not like the example, as they turn around the center of their local coordinate system (tileGeometry))
 
 It should look like this:
 
 ![](https://raw.githubusercontent.com/itownsResearch/docs/master/rotationBuildingsAr%C3%A7oundAxiz.gif)
+
+**Exercice II :**
+- Code the Jelly effect
