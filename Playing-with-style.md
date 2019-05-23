@@ -204,4 +204,6 @@ It is easy to understand using the itowns Debug mode (Menu: _Debug camera_ or th
 **Exercice:**
 - Make the buildings turn around the mouse (not like the example, as they turn around the center of their local coordinate system (tileGeometry))
 
+It should look like this:
 
+![](https://raw.githubusercontent.com/itownsResearch/docs/master/rotationBuildingsAr%C3%A7oundAxiz.gif)
