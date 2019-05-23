@@ -219,3 +219,12 @@ It should look like this:
 It should look like this:
 
 ![](https://raw.githubusercontent.com/itownsResearch/docs/master/jellyBuildings.gif)
+
+
+# Exercice III :
+- Create an effect of fragmentation 
+
+For this, remember (or discover) that you can use the normals in the vertex shader! normal is an attribute passed by default. `(ex vec3 newpos = normal * position * coef)`
+It should look like this:
+
+![](https://raw.githubusercontent.com/itownsResearch/docs/master/fragments.gif)
