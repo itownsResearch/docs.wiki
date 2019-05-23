@@ -209,5 +209,7 @@ It should look like this:
 
 ![](https://raw.githubusercontent.com/itownsResearch/docs/master/rotationBuildingsAr%C3%A7oundAxiz.gif)
 
+***
+
 **Exercice II :**
-- Code the Jelly effect
+- Code a Jelly effect, in the spirit of https://hal.inria.fr/hal-01105179/document
