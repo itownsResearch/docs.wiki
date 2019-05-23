@@ -225,6 +225,11 @@ It should look like this:
 - Create an effect of fragmentation 
 
 For this, remember (or discover) that you can use the normals in the vertex shader! normal is an attribute passed by default. `(ex vec3 newpos = normal * position * coef)`
+
+Playing with normals on faces can also create nice renderings as edges won't move
+
+![](https://raw.githubusercontent.com/itownsResearch/docs/master/decalageNormale.jpg)
+
 It should look like this:
 
 ![](https://raw.githubusercontent.com/itownsResearch/docs/master/fragments.gif)
