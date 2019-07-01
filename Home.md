@@ -3,7 +3,9 @@ iTowns is a modern JavaScript project, built with nodejs/webpack.
 
 It is a fast moving project, and please be aware that the documentation may sometimes be out of date.
 
-For pointers on setting up a development environment, you can start [here](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement)
+For pointers on setting up a development environment, you can start [here](Mise-en-place-d'un-environnement-de-d%C3%A9veloppement).
+
+For a general guideline on how to setup your project in the iTownsResearch organization, you can see [here](Coding-Guidelines-in-itownsResearch).
 
 ## Official Documentation
 [API](http://www.itowns-project.org/itowns/docs/#home)
