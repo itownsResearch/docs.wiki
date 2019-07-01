@@ -2,7 +2,7 @@ Assuming you have the rights to create a repository in the itownsResearch Organi
 
 # Projects using iTowns
 
-Here we assume you're developing a project based on iTowns and not modifying it. 
+Here we suppose you're developing a project based on iTowns and not modifying it. 
 
 ## Using directly the js library
 This is when your code setup directly references the library via a <script> tag in an HTML file.
