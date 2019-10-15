@@ -2,8 +2,8 @@ In all of the following,
 * **upstream iTowns** refers to the [original itowns](https://github.com/iTowns/itowns)
 * **iTownsResearch/iTowns** refers to the [forked version in itownsResearch](https://github.com/itownsResearch/itowns)
 * **using directly the JavaScript library** means when your code setup directly references the library via a <script> tag in an HTML file. All the code you can find in iTowns's [examples](https://github.com/itownsResearch/itowns/tree/master/examples) are developed this way.
-* **installing as a npm package** means, obviously,using npm, for example it is how it's done in  [this "petit tutoriel"](Petit-tutoriel)
-
+* **installing as a npm package** means, obviously, using npm, for example it is how it's done in this ["petit tutoriel"](Petit-tutoriel)
+* some familiarity with git is required
 
 # Projects using iTowns
 Here we suppose you're developing a project based on iTowns and not modifying it.
@@ -19,7 +19,7 @@ version/commit: v2.9.0-R
 ```
 
 ## The project is based on a released version of upstream iTowns
-Nothing special, either 
+Nothing special, either : 
 * you use the npm package available in the npm registry if you develop that way, 
 * you get the release from their [releases page](https://github.com/iTowns/itowns/releases) if you include directly the JavaScript libraries
 Your `ITOWNS_VERSION` file resembles this : 
@@ -33,7 +33,7 @@ version/commit: v2.15.3
 
 * You'll have to build the dependency yourself as hinted in this [wiki entry](https://github.com/itownsResearch/docs/wiki/Tips-and-Tricks)
 
-For the current upstream master branch the process looks like :
+For example, for the current upstream master branch the process looks like :
 1. Clone iTowns repository : 
 ```sh
 git clone https://github.com/iTowns/itowns.git local_itowns
@@ -76,41 +76,36 @@ branch: my_branch
 version/commit: 075013aSomeHashCommitd2e9f9b260d008f2241
 ```
 
-## Using directly the js library
-This is when your code setup directly references the library via a <script> tag in an HTML file.
+# Your code is modifying iTownsResearch/iTowns : 
+* You should request write access to the iTownsResearch/iTowns repository by asking an admin (@ilokhat, @nosy-b, @mbredif or @sidochristophe) to put you in the **itowns_committers** team
+* After you cloned the iTownsResearch/iTowns repository, create your own branch either from the master branch (itownsResearch's specific branch) or the itowns branch (which is tracking the upstream iTowns master branch). All your modifications will go there
 
-All the code you can find in iTowns's [examples](https://github.com/itownsResearch/itowns/tree/master/examples) are developed this way.
-
-You can either get the library : 
-  - from the repository https://github.com/itownsResearch/itowns/tree/master/dist with something like : 
-```sh
-wget https://github.com/itownsResearch/itowns/raw/master/dist/debug.js https://github.com/itownsResearch/itowns/raw/master/dist/itowns.js
+For example, the process to create a branch from iTownsResearch/iTowns:master should be something like : 
+1. Check that you're on the correct branch and it is is up to date : 
 ```
-  - or from the [releases](https://github.com/itownsResearch/itowns/releases) page
+imran@imran-XXX:~/path/to/local/itownsReseach$ git status
+Sur la branche master
+Votre branche est à jour avec 'origin/master'.
 
-## Installing as a npm package
-This is for example, how it's done, in the [wiki "petit tutoriel"](Petit-tutoriel).
-
-You will use npm/webpack to install the dependency, and build it yourself : 
-1. Clone itowns repository : 
-```sh
-git clone https://github.com/itownsResearch/itowns.git local_itowns
+rien à valider, la copie de travail est propre
+imran@imran-XXX:~/path/to/local/itownsReseach$ git pull
+Déjà à jour.
 ```
-2. Build it on your local filesystem : 
-```js     
-imran@imran-XXX:~/path/to/local_itowns$ npm install && npm run prepublishOnly
+2. Create the branch on your local machine and switch to it : 
 ```
-3. Install the dependency in your project : 
-```js
-imran@imran-XXX:~/path/to/my_project$ npm install /path/to/local_itowns
+imran@imran-XXX:~/path/to/local/itownsReseach$ git checkout -b my_shiny_branch
+Basculement sur la nouvelle branche 'my_shiny_branch'
+```
+3. Push the branch on GitHub :
+```
+imran@imran-XXX:~/path/to/local/itownsReseach$ git push origin my_shiny_branch 
+...
+ * [new branch]        my_shiny_branch -> my_shiny_branch
 ```
 
-# Your code is modifying iTowns : 
-* You should request write access to the iTowns repository by asking an admin (@ilokhat, @nosy-b, @mbredif or @sidochristophe) to put you in the **itowns_committers** team
-* After you cloned the itowns repository, create your own branch either from master(itownsResearch specific branch) or itowns (tracking upstream iTowns master branch). All your modifications will go there
 * If the code is to be merged back, you'll open a pull-request :
-  * to itownsResearch:master : it will be merged by an admin after he reviews it
-  * to upstream itowns:master : if it's deemed integrable, it will be, and therefore the changed will be propagated to the itownsReasearch:itowns branch
+  * to iTownsResearch/iTowns:master : it will be merged by an admin after he reviews it
+  * to upstream iTowns:master : if it's deemed adequate, it will be merged, and therefore the changes will be propagated to the itownsResearch/iTowns:itowns branch
 
 and then, please, refer to 
 
