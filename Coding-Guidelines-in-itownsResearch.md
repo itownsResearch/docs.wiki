@@ -5,6 +5,19 @@ In all of the following,
 * **installing as a npm package** means, obviously, using npm, for example it is how it's done in this ["petit tutoriel"](Petit-tutoriel)
 * some familiarity with git is required
 
+***
+
+* [Projects using iTowns](#using_iTowns)
+  * [released version of upstream iTowns](#released_upstream_iTowns)
+  * [specific commit of upstream iTowns](#specific_upstream_iTowns)
+  * [released version of iTownsResearch/iTowns](#released_iTownsR)
+  * [specific commit or branch of iTownsResearch/iTowns](#specific_iTownsR)
+* [Your code is modifying iTownsResearch/iTowns](#modif_iTowns)
+
+***
+
+<a id="using_iTowns"/>
+
 # Projects using iTowns
 Here we suppose you're developing a project based on iTowns and not modifying it.
 
@@ -17,6 +30,7 @@ source: https://github.com/itownsResearch/itowns
 branch: master
 version/commit: v2.9.0-R
 ```
+<a id="released_upstream_iTowns"/>
 
 ## The project is based on a released version of upstream iTowns
 Nothing special, either : 
@@ -28,6 +42,9 @@ source: https://github.com/iTowns/itowns
 branch: master
 version/commit: v2.15.3
 ```
+
+<a id="specific_upstream_iTowns"/>
+
 ## The project is based on a specific commit of upstream iTowns, for example the current master not yet released.
 **THIS IS NOT RECOMMENDED**
 
@@ -54,6 +71,9 @@ source: https://github.com/iTowns/itowns
 branch: master
 version/commit: 5f3db8c4f5fc97d075013a2e9f9b260d008f2241
 ```
+
+<a id="released_iTownsR"/>
+
 ## The project is based on a released version of iTownsResearch/iTowns (thus from the master branch)
 For now the builds are only released on the [releases page](https://github.com/itownsResearch/itowns/releases) page. 
 
@@ -68,6 +88,8 @@ branch: master
 version/commit: v2.9.0-R
 ```
 
+<a id="specific_iTownsR"/>
+
 ## The project is based on a specific commit or branch of iTownsResearch/iTowns (like your own modified branch for example)
 You obviously can't grab anything ready, so you'll have to build it yourself as before, and your `ITOWNS_VERSION` file shall resemble this : 
 ```
@@ -75,6 +97,8 @@ source: https://github.com/itownsResearch/itowns
 branch: my_branch
 version/commit: 075013aSomeHashCommitd2e9f9b260d008f2241
 ```
+
+<a id="modif_iTowns"/>
 
 # Your code is modifying iTownsResearch/iTowns : 
 * You should request write access to the iTownsResearch/iTowns repository by asking an admin (@ilokhat, @nosy-b, @mbredif or @sidochristophe) to put you in the **itowns_committers** team
