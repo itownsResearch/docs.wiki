@@ -3,12 +3,15 @@
 Thus, developing an "itowns project" is creating a web application which uses the iTowns library.
 
 This library exists in several versions :
-1. the GitHub repository ["itownsResearch/itowns"](https://github.com/itownsResearch/itowns) hosts the **research prototype** version of iTowns, support for the research and teachings of the GEOVIS team of the IGN LaSTIG
-2. the GitHub repository ["itowns/itowns"](https://github.com/iTowns/itowns) hosts the **iTowns product**, a production version developed by other IGN services. It is used to develop and put into production applications such as the 3D viewer of the "French Geoportail"
+1. the GitHub repository in [**itownsResearch**](https://github.com/itownsResearch/itowns) hosts the **research prototype** version of iTowns, support for the research and teachings of the GEOVIS team of the IGN LaSTIG
 
-These repositories publish [releases](https://github.com/itownsResearch/itowns/releases) ( in the form of minified JavaScript files) that can be used directly in a <script> tag of an HTML page. The ["examples"](https://github.com/itownsResearch/itowns/tree/master/examples) directories contain minimalist examples demonstrating its main features, developed in this way.
+2. the GitHub repository in ["itowns"](https://github.com/iTowns/itowns) hosts the **iTowns product**, a production version developed by other IGN services. It is used to develop and put into production applications such as the 3D viewer of the "French Geoportail"
 
-For more expert use, each branch/commit of these repositories can also be used as an npm dependency, when the client application uses npm to package its JavaScript code. This is the way it's done in this ["petit tutoriel"](Petit-tutoriel).
+**We always refer to the first one in this document**
+
+These repositories publish [releases](https://github.com/itownsResearch/itowns/releases) (in the form of minified JavaScript files) that can be used directly in a <script> tag of an HTML page. The ["examples"](https://github.com/itownsResearch/itowns/tree/master/examples) directories contain minimalist examples demonstrating its main features, developed in this way.
+
+For a more expert use, each branch/commit of these repositories can also be used as an npm dependency, when the client application uses npm to package its JavaScript code. This is the way it's done in this ["petit tutoriel"](Petit-tutoriel).
 
 
 _It should be noted that a [branch tracking the production version](https://github.com/itownsResearch/itowns/tree/itowns) of the library is available in the itownsResearch repository._
@@ -27,7 +30,7 @@ _It should be noted that a [branch tracking the production version](https://gith
 
 # Creating an iTowns web application within the itownsResearch Organization
 
-We assume you have the rights to create a repository in the itownsResearch Organization.
+We assume you have the rights to create a repository in the iTownsResearch Organization.
 
 In the root_directory of you project, create an `ITOWNS_VERSION` text file with information on which version of the library you're using.
 It will look like : 
@@ -51,7 +54,7 @@ version/commit: v2.9.0-R
 
 * If you want to use a more expert way of developing, by using npm, you'll have to build the dependency yourself as hinted in this [wiki entry](https://github.com/itownsResearch/docs/wiki/Tips-and-Tricks). 
 
-As an example, for the release `v2.9.0-R` the process would looks like this:
+As an example, for the release `v2.9.0-R` the process would look like this:
 1. Checkout the specific version tag :
 ```sh
 git checkout tags/v2.9.0-R
@@ -86,22 +89,22 @@ You obviously can't grab anything ready, so you'll have to build it yourself in 
 For example, the process to create a branch based on the current master should be something like : 
 1. Check that you're on the correct branch and it is is up to date : 
 ```
-imran@imran-XXX:~/path/to/local/itownsReseach$ git status
+imran@imran-XXX:~/path/to/local/itowns$ git status
 Sur la branche master
 Votre branche est à jour avec 'origin/master'.
 
 rien à valider, la copie de travail est propre
-imran@imran-XXX:~/path/to/local/itownsReseach$ git pull
+imran@imran-XXX:~/path/to/local/itowns$ git pull
 Déjà à jour.
 ```
 2. Create the branch on your local machine and switch to it : 
 ```
-imran@imran-XXX:~/path/to/local/itownsReseach$ git checkout -b my_shiny_branch
+imran@imran-XXX:~/path/to/local/itowns$ git checkout -b my_shiny_branch
 Basculement sur la nouvelle branche 'my_shiny_branch'
 ```
 3. Push the branch on GitHub :
 ```
-imran@imran-XXX:~/path/to/local/itownsReseach$ git push origin my_shiny_branch 
+imran@imran-XXX:~/path/to/local/itowns$ git push origin my_shiny_branch 
 ...
  * [new branch]        my_shiny_branch -> my_shiny_branch
 ```
